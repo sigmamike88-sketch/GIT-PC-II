@@ -1226,6 +1226,77 @@
         color: var(--text-faint);
         padding: 14px 8px;
       }
+      .video-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        padding: 12px;
+      }
+      .video-card-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .video-card-meta {
+        font-size: 12px;
+        color: var(--text-faint);
+        margin-bottom: 10px;
+      }
+      .video-player {
+        width: 100%;
+        border-radius: 10px;
+        background: #000;
+        max-height: 420px;
+        display: block;
+      }
+      .video-empty {
+        text-align: center;
+        color: var(--text-faint);
+        padding: 24px 12px;
+        font-size: 13px;
+        background: var(--card);
+        border: 1px dashed var(--border-2);
+        border-radius: 12px;
+      }
+      .video-controls-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .video-speed-group,
+      .video-util-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .vid-ctrl-btn {
+        background: var(--bg-3);
+        border: 1px solid var(--border-2);
+        color: var(--text);
+        border-radius: 8px;
+        padding: 5px 9px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .vid-ctrl-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .vid-ctrl-btn.active {
+        background: rgba(6, 182, 212, 0.16);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
     </style>
   </head>
   <body>
@@ -24972,16 +25043,68 @@
           ],
         },
       ];
-
+      // ============================================================
+      // VIDEOS DATA (per subject — relative paths work offline)
+      // ============================================================
+      const VIDEOS_DATA = [
+        {
+          subject: "Anatomy",
+          icon: "🫀",
+          color: "#06b6d4",
+          desc: "GIT Anatomy videos",
+          videos: [
+            {
+              title: "Anatomy GIT 1",
+              src: "Videos/Anatomy/Anatomy%20GIT%201.mp4",
+            },
+          ],
+        },
+        {
+          subject: "Physiology",
+          icon: "⚡",
+          color: "#f59e0b",
+          desc: "GIT Physiology videos",
+          videos: [],
+        },
+        {
+          subject: "Biochemistry",
+          icon: "🧬",
+          color: "#8b5cf6",
+          desc: "GIT Biochemistry videos",
+          videos: [],
+        },
+        {
+          subject: "Microbiology",
+          icon: "🦠",
+          color: "#10b981",
+          desc: "GIT Microbiology videos",
+          videos: [],
+        },
+        {
+          subject: "Pharmacology",
+          icon: "💊",
+          color: "#ec4899",
+          desc: "GIT Pharmacology videos",
+          videos: [],
+        },
+        {
+          subject: "Parasitology",
+          icon: "🔬",
+          color: "#3b82f6",
+          desc: "GIT Parasitology videos",
+          videos: [],
+        },
+      ];
       // ============================================================
       // APP STATE & NAVIGATION
       // ============================================================
       const state = {
-        view: "subjects", // "subjects" | "subtopics" | "teachers" | "decks" | "viewer"
+        view: "subjects", // "subjects" | "subtopics" | "teachers" | "decks" | "viewer" | "video-subjects" | "video-list"
         subjectIdx: null,
         subtopicIdx: null,
         teacherIdx: null,
         deckIdx: null,
+        videoSubjectIdx: null,
         activeSlide: 1,
         drawerOpen: false,
       };
@@ -25141,6 +25264,11 @@
             state.view = "subjects";
             state.subjectIdx = null;
           }
+        } else if (state.view === "video-list") {
+          state.view = "video-subjects";
+          state.videoSubjectIdx = null;
+        } else if (state.view === "video-subjects") {
+          state.view = "subjects";
         } else if (state.view === "subtopics") {
           state.view = "subjects";
           state.subjectIdx = null;
@@ -25191,6 +25319,20 @@
                           `;
                         }).join("")}
                       </div>
+                      <div class="section-title" style="margin-top:22px;">
+                        Videos
+                        <span class="count">${VIDEOS_DATA.reduce((sum, v) => sum + v.videos.length, 0)} video${VIDEOS_DATA.reduce((sum, v) => sum + v.videos.length, 0) === 1 ? "" : "s"}</span>
+                      </div>
+                      <div class="list">
+                        <button class="course-card" id="openVideosBtn">
+                          <div class="course-thumb" style="background:#ef444420;border-color:#ef444455;">🎬</div>
+                          <div class="course-body">
+                            <div class="course-title">Subject Videos</div>
+                            <div class="course-meta">${VIDEOS_DATA.length} subjects · Watch offline inside the app</div>
+                          </div>
+                          <svg class="course-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+                        </button>
+                      </div>
                     </div>
                   `;
 
@@ -25206,6 +25348,15 @@
             window.scrollTo({ top: 0, behavior: "instant" });
           });
         });
+        const openVideosBtn = document.getElementById("openVideosBtn");
+        if (openVideosBtn) {
+          openVideosBtn.addEventListener("click", () => {
+            state.view = "video-subjects";
+            state.videoSubjectIdx = null;
+            render();
+            window.scrollTo({ top: 0, behavior: "instant" });
+          });
+        }
       }
 
       function renderSubtopics() {
@@ -26003,7 +26154,207 @@
           });
         }
       }
+      function renderVideoSubjects() {
+        setTopHomeBtn();
+        topTitle.textContent = "Videos";
+        topSub.textContent = "GIT PC-2 · Watch by Subject";
 
+        app.innerHTML = `
+                    <div class="container">
+                      <div class="breadcrumb">
+                        <button data-go="subjects">Subjects</button>
+                        <span>/</span>
+                        <span class="current">Videos</span>
+                      </div>
+                      <div class="section-title">
+                        Subjects
+                        <span class="count">${VIDEOS_DATA.length}</span>
+                      </div>
+                      <div class="list">
+                        ${VIDEOS_DATA.map(
+                          (v, idx) => `
+                          <button class="course-card" data-vid-subj="${idx}">
+                            <div class="course-thumb" style="background:${v.color}20;border-color:${v.color}55;">${v.icon}</div>
+                            <div class="course-body">
+                              <div class="course-title">${escapeHtml(v.subject)}</div>
+                              <div class="course-meta">${v.videos.length} video${v.videos.length === 1 ? "" : "s"} · ${escapeHtml(v.desc)}</div>
+                            </div>
+                            <svg class="course-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+                          </button>
+                        `,
+                        ).join("")}
+                      </div>
+                    </div>
+                  `;
+
+        app.querySelectorAll("[data-go='subjects']").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.view = "subjects";
+            render();
+            window.scrollTo({ top: 0, behavior: "instant" });
+          });
+        });
+
+        app.querySelectorAll("[data-vid-subj]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.videoSubjectIdx = parseInt(btn.dataset.vidSubj, 10);
+            state.view = "video-list";
+            render();
+            window.scrollTo({ top: 0, behavior: "instant" });
+          });
+        });
+      }
+
+      function renderVideoList() {
+        setTopHomeBtn();
+        const subj = VIDEOS_DATA[state.videoSubjectIdx];
+        topTitle.textContent = subj.subject;
+        topSub.textContent = `Videos · ${subj.videos.length}`;
+        const speeds = [0.75, 1, 1.25, 1.5, 2];
+        const canPiP =
+          typeof document !== "undefined" &&
+          Boolean(document.pictureInPictureEnabled);
+
+        app.innerHTML = `
+                    <div class="container">
+                      <div class="breadcrumb">
+                        <button data-go="subjects">Subjects</button>
+                        <span>/</span>
+                        <button data-go="video-subjects">Videos</button>
+                        <span>/</span>
+                        <span class="current">${escapeHtml(subj.subject)}</span>
+                      </div>
+                      <div class="section-title">
+                        ${escapeHtml(subj.subject)} Videos
+                        <span class="count">${subj.videos.length}</span>
+                      </div>
+                      <div class="list">
+                        ${
+                          subj.videos.length
+                            ? subj.videos
+                                .map(
+                                  (vid, idx) => `
+                                    <div class="video-card" data-vid-card="${idx}">
+                                      <div class="video-card-title">${escapeHtml(vid.title)}</div>
+                                      ${vid.duration ? `<div class="video-card-meta">${escapeHtml(vid.duration)}</div>` : ""}
+                                      <video class="video-player" id="vidPlayer-${idx}" controls playsinline preload="metadata">
+                                        <source src="${escapeHtml(vid.src)}" type="video/mp4" />
+                                        Your device cannot play this video.
+                                      </video>
+                                      <div class="video-controls-bar">
+                                        <div class="video-speed-group">
+                                          ${speeds
+                                            .map(
+                                              (s) =>
+                                                `<button type="button" class="vid-ctrl-btn ${s === 1 ? "active" : ""}" data-speed="${s}" data-target="vidPlayer-${idx}">${s}×</button>`,
+                                            )
+                                            .join("")}
+                                        </div>
+                                        <div class="video-util-group">
+                                          <button type="button" class="vid-ctrl-btn" data-skip="-10" data-target="vidPlayer-${idx}">−10s</button>
+                                          <button type="button" class="vid-ctrl-btn" data-skip="10" data-target="vidPlayer-${idx}">+10s</button>
+                                          <button type="button" class="vid-ctrl-btn" data-play="1" data-target="vidPlayer-${idx}">▶ Play</button>
+                                          <button type="button" class="vid-ctrl-btn" data-stop="1" data-target="vidPlayer-${idx}">■ Stop</button>
+                                          ${
+                                            canPiP
+                                              ? `<button type="button" class="vid-ctrl-btn" data-pip="1" data-target="vidPlayer-${idx}">PiP</button>`
+                                              : ""
+                                          }
+                                        </div>
+                                      </div>
+                                    </div>
+                                  `,
+                                )
+                                .join("")
+                            : `<div class="video-empty">No videos added for ${escapeHtml(subj.subject)} yet.<br/>Add items to <code>VIDEOS_DATA</code> and put the <code>.mp4</code> files in <code>www/videos/</code>.</div>`
+                        }
+                      </div>
+                    </div>
+                  `;
+
+        app.querySelectorAll("[data-speed]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const video = document.getElementById(btn.dataset.target);
+            if (!video) return;
+            video.playbackRate = parseFloat(btn.dataset.speed);
+            const group = btn.closest(".video-speed-group");
+            group
+              .querySelectorAll("[data-speed]")
+              .forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+          });
+        });
+
+        app.querySelectorAll("[data-skip]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const video = document.getElementById(btn.dataset.target);
+            if (!video) return;
+            const delta = parseFloat(btn.dataset.skip);
+            const maxT = Number.isFinite(video.duration)
+              ? video.duration
+              : video.currentTime + Math.abs(delta);
+            video.currentTime = Math.max(
+              0,
+              Math.min(maxT, video.currentTime + delta),
+            );
+          });
+        });
+        app.querySelectorAll("[data-play]").forEach((btn) => {
+          const video = document.getElementById(btn.dataset.target);
+          if (!video) return;
+          const syncLabel = () => {
+            btn.textContent = video.paused ? "▶ Play" : "⏸ Pause";
+            btn.classList.toggle("active", !video.paused);
+          };
+          btn.addEventListener("click", () => {
+            if (video.paused) video.play();
+            else video.pause();
+          });
+          video.addEventListener("play", syncLabel);
+          video.addEventListener("pause", syncLabel);
+          video.addEventListener("ended", syncLabel);
+        });
+
+        app.querySelectorAll("[data-stop]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const video = document.getElementById(btn.dataset.target);
+            if (!video) return;
+            video.pause();
+            video.currentTime = 0;
+          });
+        });
+
+        app.querySelectorAll("[data-pip]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const video = document.getElementById(btn.dataset.target);
+            if (!video) return;
+            try {
+              if (document.pictureInPictureElement === video) {
+                await document.exitPictureInPicture();
+              } else {
+                await video.requestPictureInPicture();
+              }
+            } catch {}
+          });
+        });
+
+        app.querySelectorAll("[data-go='subjects']").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.view = "subjects";
+            state.videoSubjectIdx = null;
+            render();
+            window.scrollTo({ top: 0, behavior: "instant" });
+          });
+        });
+        app.querySelectorAll("[data-go='video-subjects']").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.view = "video-subjects";
+            state.videoSubjectIdx = null;
+            render();
+            window.scrollTo({ top: 0, behavior: "instant" });
+          });
+        });
+      }
       function render() {
         if (slideObserver) {
           slideObserver.disconnect();
@@ -26013,6 +26364,8 @@
         else if (state.view === "subtopics") renderSubtopics();
         else if (state.view === "teachers") renderTeachers();
         else if (state.view === "decks") renderDecks();
+        else if (state.view === "video-subjects") renderVideoSubjects();
+        else if (state.view === "video-list") renderVideoList();
         else renderViewer();
       }
 
