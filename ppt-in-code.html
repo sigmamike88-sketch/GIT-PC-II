@@ -911,6 +911,321 @@
           word-break: break-all;
         }
       }
+      /* ========== READER SETTINGS POPUP (Aa) ========== */
+      :root {
+        --note-font: inherit;
+        --note-scale: 1;
+      }
+
+      .reader-menu-wrap {
+        position: relative;
+      }
+      .reader-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 11px;
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border-2);
+        color: var(--text);
+        font-size: 12.5px;
+        font-weight: 800;
+        white-space: nowrap;
+        transition: all 0.16s;
+      }
+      .reader-menu-btn:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+      .reader-menu-btn.open {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border-color: transparent;
+        color: #071318;
+      }
+
+      .reader-drawer {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        width: 248px;
+        max-width: calc(100vw - 24px);
+        display: none;
+        z-index: 301;
+      }
+      .reader-drawer.open {
+        display: block;
+      }
+      .reader-drawer-box {
+        background: #1a1410;
+        border: 1px solid var(--border-2);
+        border-radius: 14px;
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .reader-section-label {
+        font-size: 10.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: var(--text-dim);
+        margin-bottom: 6px;
+      }
+      .reader-opt-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .reader-opt {
+        padding: 7px 8px;
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 600;
+        text-align: center;
+        transition: all 0.14s;
+      }
+      .reader-opt:hover {
+        background: rgba(255, 255, 255, 0.11);
+      }
+      .reader-opt.active {
+        background: rgba(6, 182, 212, 0.18);
+        border-color: rgba(6, 182, 212, 0.65);
+        color: #67e8f9;
+      }
+      .reader-size-row {
+        display: grid;
+        grid-template-columns: 44px 1fr 44px;
+        gap: 6px;
+        align-items: center;
+      }
+      .reader-size-val {
+        text-align: center;
+        font-size: 12.5px;
+        font-weight: 800;
+        color: var(--text);
+        padding: 6px 4px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .reader-toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 10px;
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text);
+        cursor: pointer;
+      }
+      .reader-toggle-pill {
+        width: 34px;
+        height: 19px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        position: relative;
+        transition: background 0.16s;
+      }
+      .reader-toggle-pill::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: #fff;
+        transition: transform 0.16s;
+      }
+      .reader-toggle-row.active .reader-toggle-pill {
+        background: var(--accent);
+      }
+      .reader-toggle-row.active .reader-toggle-pill::after {
+        transform: translateX(15px);
+      }
+      .reader-reset-btn {
+        padding: 7px 10px;
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text-dim);
+        font-size: 12px;
+        font-weight: 700;
+        transition: all 0.14s;
+      }
+      .reader-reset-btn:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* Apply font style & size only inside slide notes */
+      .slide-card .slide-title,
+      .slide-card .slide-subtitle,
+      .slide-card .slide-bullets li,
+      .slide-card .slide-table,
+      .slide-card .callout {
+        font-family: var(--note-font);
+      }
+      .slide-card .slide-title {
+        font-size: calc(clamp(19px, 2.8vw, 31px) * var(--note-scale));
+      }
+      .slide-card.title-slide .slide-title {
+        font-size: calc(clamp(24px, 4vw, 42px) * var(--note-scale));
+      }
+      .slide-card .slide-subtitle {
+        font-size: calc(clamp(13px, 1.7vw, 18px) * var(--note-scale));
+      }
+      .slide-card .slide-bullets li {
+        font-size: calc(clamp(13.5px, 1.65vw, 18px) * var(--note-scale));
+      }
+      .slide-card .slide-table {
+        font-size: calc(clamp(11.5px, 1.3vw, 14.5px) * var(--note-scale));
+      }
+      .slide-card .callout {
+        font-size: calc(clamp(11.5px, 1.3vw, 14px) * var(--note-scale));
+      }
+
+      /* Crisp / Bold text toggle */
+      body.reader-crisp .slide-card .slide-bullets li,
+      body.reader-crisp .slide-card .slide-table td,
+      body.reader-crisp .slide-card .callout,
+      body.reader-crisp .slide-card .slide-subtitle {
+        font-weight: 600;
+        -webkit-font-smoothing: antialiased;
+        text-shadow: 0 0 0.25px currentColor;
+      }
+
+      /* Light theme */
+      body.reader-light {
+        --bg: #f4f1ec;
+        --bg-2: #eae5dd;
+        --bg-3: #dfd9cf;
+        --card: #ffffff;
+        --card-hover: #f8f6f2;
+        --border: #d9d2c7;
+        --border-2: #c9c0b3;
+        --text: #1c1917;
+        --text-dim: #57534e;
+        --text-faint: #78716c;
+      }
+      body.reader-light .slide-card {
+        background: #ffffff;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      }
+      body.reader-light .slide-card.title-slide {
+        background:
+          radial-gradient(
+            circle at 82% 20%,
+            rgba(6, 182, 212, 0.14),
+            transparent 48%
+          ),
+          radial-gradient(
+            circle at 12% 85%,
+            rgba(245, 158, 11, 0.14),
+            transparent 46%
+          ),
+          #ffffff;
+      }
+      body.reader-light .slide-bullets li,
+      body.reader-light .slide-table td {
+        color: #1c1917;
+      }
+      body.reader-light .slide-kicker,
+      body.reader-light .slide-table th {
+        color: #0e7490;
+      }
+      body.reader-light .slide-table td {
+        border-bottom-color: rgba(0, 0, 0, 0.08);
+      }
+      body.reader-light .callout {
+        background: rgba(245, 158, 11, 0.12);
+        border-color: rgba(217, 119, 6, 0.35);
+        color: #78350f;
+      }
+      body.reader-light .slide-footer {
+        border-top-color: rgba(0, 0, 0, 0.08);
+      }
+      body.reader-light .slide-num-pill,
+      body.reader-light .title-chip {
+        background: rgba(0, 0, 0, 0.05);
+        border-color: rgba(0, 0, 0, 0.12);
+      }
+      body.reader-light .slide-num-pill.pinned {
+        background: rgba(245, 158, 11, 0.18);
+        border-color: rgba(217, 119, 6, 0.55);
+        color: #b45309;
+      }
+      body.reader-light .slide-drawer-box,
+      body.reader-light .reader-drawer-box {
+        background: #ffffff;
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16);
+      }
+      body.reader-light .reader-opt,
+      body.reader-light .reader-size-val,
+      body.reader-light .reader-toggle-row,
+      body.reader-light .reader-reset-btn {
+        background: rgba(0, 0, 0, 0.04);
+        border-color: rgba(0, 0, 0, 0.12);
+      }
+      body.reader-light .reader-opt.active {
+        background: rgba(6, 182, 212, 0.16);
+        border-color: rgba(8, 145, 178, 0.55);
+        color: #0e7490;
+      }
+      .drawer-search-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #1a1410;
+        padding-bottom: 8px;
+      }
+      body.reader-light .drawer-search-wrap {
+        background: #ffffff;
+      }
+      .drawer-search {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border-2);
+        background: var(--bg-3);
+        color: var(--text);
+        font-size: 13px;
+        outline: none;
+      }
+      .drawer-search:focus {
+        border-color: var(--accent);
+      }
+      .drawer-search-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        color: var(--text-faint);
+        margin-top: 4px;
+        min-height: 15px;
+      }
+      .drawer-search-clear {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 11px;
+        cursor: pointer;
+        display: none;
+      }
+      .drawer-no-results {
+        display: none;
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--text-faint);
+        padding: 14px 8px;
+      }
     </style>
   </head>
   <body>
@@ -24716,13 +25031,81 @@
         }
       }
 
-      // Close floating popup when clicking outside
+      function closeReaderDrawer() {
+        const drawer = document.getElementById("readerDrawer");
+        const btn = document.getElementById("readerMenuBtn");
+        if (drawer) drawer.classList.remove("open");
+        if (btn) {
+          btn.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+        }
+      }
+
+      // Close floating popups when clicking outside
       document.addEventListener("click", (e) => {
-        if (!state.drawerOpen) return;
-        const wrap = e.target.closest(".slide-menu-wrap");
-        if (!wrap) closeDrawer();
+        if (state.drawerOpen && !e.target.closest(".slide-menu-wrap")) {
+          closeDrawer();
+        }
+        if (!e.target.closest(".reader-menu-wrap")) {
+          closeReaderDrawer();
+        }
       });
 
+      const READER_DEFAULTS = {
+        font: "default",
+        scale: 1,
+        theme: "dark",
+        crisp: false,
+      };
+      const READER_FONTS = {
+        default: "inherit",
+        times: '"Times New Roman", Times, serif',
+        bell: '"Bell MT", Georgia, serif',
+        nyala: '"Nyala", "Noto Serif Ethiopic", Georgia, serif',
+      };
+
+      function getReaderPrefs() {
+        try {
+          const raw = JSON.parse(
+            localStorage.getItem("ppt_reader_prefs") || "{}",
+          );
+          return { ...READER_DEFAULTS, ...raw };
+        } catch {
+          return { ...READER_DEFAULTS };
+        }
+      }
+
+      function saveReaderPrefs(prefs) {
+        try {
+          localStorage.setItem("ppt_reader_prefs", JSON.stringify(prefs));
+        } catch {}
+      }
+
+      function applyReaderPrefs(prefs = getReaderPrefs()) {
+        const root = document.documentElement;
+        root.style.setProperty(
+          "--note-font",
+          READER_FONTS[prefs.font] || "inherit",
+        );
+        root.style.setProperty("--note-scale", String(prefs.scale));
+        document.body.classList.toggle("reader-light", prefs.theme === "light");
+        document.body.classList.toggle("reader-crisp", Boolean(prefs.crisp));
+
+        const drawer = document.getElementById("readerDrawer");
+        if (!drawer) return;
+        drawer.querySelectorAll("[data-font]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.font === prefs.font);
+        });
+        drawer.querySelectorAll("[data-theme]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.theme === prefs.theme);
+        });
+        const sizeVal = document.getElementById("readerSizeVal");
+        if (sizeVal) sizeVal.textContent = `${Math.round(prefs.scale * 100)}%`;
+        const crispBtn = document.getElementById("readerCrispToggle");
+        if (crispBtn) crispBtn.classList.toggle("active", Boolean(prefs.crisp));
+      }
+
+      applyReaderPrefs();
       function setTopHomeBtn() {
         topActions.innerHTML = `
                     <a class="icon-btn" href="index.html" title="Home" aria-label="Home">
@@ -25317,6 +25700,44 @@
         // Compact floating picker anchored directly under the Slides button
         topActions.innerHTML = `
         <button type="button" class="pin-jump-btn" id="jumpPinBtn" style="display:none;" title="Jump to pinned slide"></button>            
+        <div class="reader-menu-wrap">
+          <button type="button" class="reader-menu-btn" id="readerMenuBtn" aria-expanded="false" title="Reading settings">
+            <span>Aa</span><span>▾</span>
+          </button>
+          <div class="reader-drawer" id="readerDrawer">
+            <div class="reader-drawer-box">
+              <div>
+                <div class="reader-section-label">Font Style</div>
+                <div class="reader-opt-grid">
+                  <button type="button" class="reader-opt" data-font="default">Default</button>
+                  <button type="button" class="reader-opt" data-font="times" style="font-family:'Times New Roman',Times,serif">Times New Roman</button>
+                  <button type="button" class="reader-opt" data-font="bell" style="font-family:'Bell MT',Georgia,serif">Bell MT</button>
+                  <button type="button" class="reader-opt" data-font="nyala" style="font-family:'Nyala',Georgia,serif">Nyala</button>
+                </div>
+              </div>
+              <div>
+                <div class="reader-section-label">Text Size</div>
+                <div class="reader-size-row">
+                  <button type="button" class="reader-opt" id="readerSizeDown" aria-label="Decrease font size">A−</button>
+                  <button type="button" class="reader-size-val" id="readerSizeVal" title="Click to reset size">100%</button>
+                  <button type="button" class="reader-opt" id="readerSizeUp" aria-label="Increase font size">A+</button>
+                </div>
+              </div>
+              <div>
+                <div class="reader-section-label">Theme</div>
+                <div class="reader-opt-grid">
+                  <button type="button" class="reader-opt" data-theme="dark">Dark</button>
+                  <button type="button" class="reader-opt" data-theme="light">Light</button>
+                </div>
+              </div>
+              <button type="button" class="reader-toggle-row" id="readerCrispToggle">
+                <span>Bold / Crisp Text</span>
+                <span class="reader-toggle-pill"></span>
+              </button>
+              <button type="button" class="reader-reset-btn" id="readerResetBtn">↺ Reset to Default</button>
+            </div>
+          </div>
+        </div>
         <div class="slide-menu-wrap">
                       <button class="slide-menu-btn" id="slideMenuBtn" aria-expanded="false">
                         <span>📑</span>
@@ -25328,6 +25749,19 @@
                           <div class="drawer-label">
                             <span>Slides (${total})</span>
                             <button id="closeDrawerBtn" style="color:#a8998c;font-weight:700;">✕</button>
+                          </div>
+                          <div class="drawer-search-wrap">
+                            <input
+                              type="text"
+                              id="drawerSearchInput"
+                              class="drawer-search"
+                              placeholder="Search title, text, or slide #..."
+                              autocomplete="off"
+                            />
+                            <div class="drawer-search-meta">
+                              <span id="drawerSearchCount"></span>
+                              <button type="button" id="drawerSearchClear" class="drawer-search-clear">Clear</button>
+                            </div>
                           </div>
                           <div class="slide-jump-grid">
                             ${deck.slides
@@ -25341,6 +25775,7 @@
                               )
                               .join("")}
                           </div>
+                          <div id="drawerNoResults" class="drawer-no-results">No matching slides found.</div>
                         </div>
                       </div>
                     </div>
@@ -25367,6 +25802,7 @@
         const drawer = document.getElementById("slideDrawer");
         menuBtn.addEventListener("click", (e) => {
           e.stopPropagation();
+          closeReaderDrawer();
           state.drawerOpen = !state.drawerOpen;
           drawer.classList.toggle("open", state.drawerOpen);
           menuBtn.classList.toggle("open", state.drawerOpen);
@@ -25378,7 +25814,82 @@
             e.stopPropagation();
             closeDrawer();
           });
+        const readerBtn = document.getElementById("readerMenuBtn");
+        const readerDrawer = document.getElementById("readerDrawer");
+        if (readerBtn && readerDrawer) {
+          applyReaderPrefs();
+          readerBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isOpen = !readerDrawer.classList.contains("open");
+            closeDrawer();
+            readerDrawer.classList.toggle("open", isOpen);
+            readerBtn.classList.toggle("open", isOpen);
+            readerBtn.setAttribute("aria-expanded", String(isOpen));
+          });
+          readerDrawer.addEventListener("click", (e) => e.stopPropagation());
 
+          readerDrawer.querySelectorAll("[data-font]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const prefs = getReaderPrefs();
+              prefs.font = btn.dataset.font;
+              saveReaderPrefs(prefs);
+              applyReaderPrefs(prefs);
+            });
+          });
+          readerDrawer.querySelectorAll("[data-theme]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const prefs = getReaderPrefs();
+              prefs.theme = btn.dataset.theme;
+              saveReaderPrefs(prefs);
+              applyReaderPrefs(prefs);
+            });
+          });
+          document
+            .getElementById("readerSizeDown")
+            .addEventListener("click", () => {
+              const prefs = getReaderPrefs();
+              prefs.scale = Math.max(
+                0.8,
+                Math.round((prefs.scale - 0.1) * 10) / 10,
+              );
+              saveReaderPrefs(prefs);
+              applyReaderPrefs(prefs);
+            });
+          document
+            .getElementById("readerSizeUp")
+            .addEventListener("click", () => {
+              const prefs = getReaderPrefs();
+              prefs.scale = Math.min(
+                1.5,
+                Math.round((prefs.scale + 0.1) * 10) / 10,
+              );
+              saveReaderPrefs(prefs);
+              applyReaderPrefs(prefs);
+            });
+          document
+            .getElementById("readerSizeVal")
+            .addEventListener("click", () => {
+              const prefs = getReaderPrefs();
+              prefs.scale = 1;
+              saveReaderPrefs(prefs);
+              applyReaderPrefs(prefs);
+            });
+          document
+            .getElementById("readerCrispToggle")
+            .addEventListener("click", () => {
+              const prefs = getReaderPrefs();
+              prefs.crisp = !prefs.crisp;
+              saveReaderPrefs(prefs);
+              applyReaderPrefs(prefs);
+            });
+          document
+            .getElementById("readerResetBtn")
+            .addEventListener("click", () => {
+              const prefs = { ...READER_DEFAULTS };
+              saveReaderPrefs(prefs);
+              applyReaderPrefs(prefs);
+            });
+        }
         drawer.querySelectorAll("[data-jump]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const num = parseInt(btn.dataset.jump, 10);
@@ -25390,6 +25901,57 @@
             }
           });
         });
+        const searchInput = document.getElementById("drawerSearchInput");
+        const searchCount = document.getElementById("drawerSearchCount");
+        const searchClear = document.getElementById("drawerSearchClear");
+        const noResults = document.getElementById("drawerNoResults");
+
+        if (searchInput) {
+          const slideText = deck.slides.map((s, i) => {
+            const parts = [
+              String(i + 1),
+              s.kicker || "",
+              s.title || "",
+              s.subtitle || "",
+              ...(Array.isArray(s.bullets) ? s.bullets : []),
+            ];
+            if (Array.isArray(s.rows)) {
+              s.rows.forEach((r) => parts.push(...r));
+            }
+            if (Array.isArray(s.headers)) {
+              parts.push(...s.headers);
+            }
+            return parts
+              .join(" ")
+              .replace(/<[^>]+>/g, " ")
+              .toLowerCase();
+          });
+
+          const filterSlides = () => {
+            const q = searchInput.value.trim().toLowerCase();
+            let shown = 0;
+            drawer.querySelectorAll(".jump-item").forEach((el) => {
+              const idx = parseInt(el.dataset.jump, 10) - 1;
+              const match = !q || slideText[idx].includes(q);
+              el.style.display = match ? "" : "none";
+              if (match) shown++;
+            });
+            searchCount.textContent = q
+              ? `${shown} match${shown === 1 ? "" : "es"}`
+              : "";
+            searchClear.style.display = q ? "inline" : "none";
+            noResults.style.display = shown === 0 ? "block" : "none";
+          };
+
+          searchInput.addEventListener("click", (e) => e.stopPropagation());
+          searchInput.addEventListener("input", filterSlides);
+          searchClear.addEventListener("click", (e) => {
+            e.stopPropagation();
+            searchInput.value = "";
+            filterSlides();
+            searchInput.focus();
+          });
+        }
 
         if (slideObserver) slideObserver.disconnect();
         slideObserver = new IntersectionObserver(
