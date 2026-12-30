@@ -1,0 +1,39 @@
+{
+  "name": "git-pc-ii",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sigmamike88-sketch/GIT-PC-II.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sigmamike88-sketch/GIT-PC-II/issues"
+  },
+  "homepage": "https://github.com/sigmamike88-sketch/GIT-PC-II#readme",
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.mike.gitpcii",
+    "productName": "GIT PC II",
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
+  }
+}
