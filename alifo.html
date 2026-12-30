@@ -1,0 +1,2373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alifo — GIT Alif Med Past Year Exams</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ea580c'/><text x='50' y='64' font-family='Arial,sans-serif' font-size='44' font-weight='800' fill='white' text-anchor='middle'>GI</text></svg>"
+    />
+    <style>
+      :root {
+        --bg: #120e0b;
+        --bg-2: #19130f;
+        --bg-3: #221a14;
+        --card: #1c1511;
+        --card-hover: #261d17;
+        --border: #2e241c;
+        --border-2: #3e3026;
+        --text: #f5efe9;
+        --text-dim: #a8998c;
+        --text-faint: #78695c;
+        --accent: #f97316;
+        --accent-2: #f59e0b;
+        --blue: #f59e0b;
+        --blue-soft: #fbbf24;
+        --green: #2ecc71;
+        --green-bg: #123a25;
+        --green-border: #1e5c3a;
+        --red: #e74c3c;
+        --red-bg: #3a1818;
+        --red-border: #5c2424;
+        --yellow: #f5b800;
+        --radius: 16px;
+        --radius-sm: 10px;
+        --radius-xs: 8px;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      }
+      html[data-theme="light"] {
+        --bg: #fbf8f5;
+        --bg-2: #f3ede7;
+        --bg-3: #e8dfd6;
+        --card: #ffffff;
+        --card-hover: #f7f1eb;
+        --border: #e2d7cc;
+        --border-2: #c7cdd8;
+        --text: #1a2230;
+        --text-dim: #78695c;
+        --text-faint: #a8998c;
+        --green-bg: #e6f7ed;
+        --green-border: #b7e2c8;
+        --red-bg: #fdecea;
+        --red-border: #f4c1bb;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      }
+      html[data-theme="light"] .hero {
+        background: linear-gradient(
+          135deg,
+          rgba(249, 115, 22, 0.08),
+          rgba(245, 158, 11, 0.05)
+        );
+      }
+      html[data-theme="light"] .explanation {
+        background: rgba(245, 159, 11, 0.06);
+        border-color: rgba(245, 159, 11, 0.28);
+      }
+      html[data-theme="light"] .explanation.why-not {
+        background: rgba(249, 115, 22, 0.06);
+        border-color: rgba(249, 115, 22, 0.28);
+      }
+      html[data-theme="light"] .q-number,
+      html[data-theme="light"] .q-topic {
+        background: rgba(245, 159, 11, 0.08);
+        border-color: rgba(245, 159, 11, 0.35);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        overscroll-behavior-y: none;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        background: none;
+        color: inherit;
+        font-size: inherit;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border-2);
+        border-radius: 4px;
+      }
+
+      #app {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 24px;
+      }
+
+      /* ========== TOP BAR ========== */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 18px 10px;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: linear-gradient(180deg, var(--bg) 75%, transparent);
+        backdrop-filter: blur(10px);
+      }
+      .logo-wrap {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .logo-badge {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #f97316, #f59e0b);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 12px;
+        color: #fff;
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+      }
+      .logo-text {
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+      }
+      .logo-sub {
+        font-size: 11px;
+        color: var(--text-dim);
+        font-weight: 500;
+      }
+      .avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--bg-3);
+        border: 1px solid var(--border-2);
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-dim);
+      }
+
+      /* ========== BREADCRUMB ========== */
+      .crumbs {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 18px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-dim);
+        flex-wrap: wrap;
+      }
+      .crumb {
+        color: var(--text-dim);
+        transition: color 0.15s;
+        padding: 2px 0;
+      }
+      .crumb.link {
+        cursor: pointer;
+      }
+      .crumb.link:hover {
+        color: var(--accent);
+      }
+      .crumb.current {
+        color: var(--text);
+        font-weight: 700;
+      }
+      .crumb-sep {
+        opacity: 0.35;
+      }
+
+      /* ========== HERO ========== */
+      .hero {
+        margin: 0 18px 20px;
+        padding: 22px 20px;
+        border-radius: 18px;
+        background: linear-gradient(
+          135deg,
+          rgba(249, 115, 22, 0.12),
+          rgba(245, 158, 11, 0.08)
+        );
+        border: 1px solid var(--border);
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(245, 158, 11, 0.25),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero-title {
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 6px;
+        letter-spacing: -0.3px;
+      }
+      .hero-sub {
+        font-size: 13px;
+        color: var(--text-dim);
+        line-height: 1.55;
+      }
+
+      /* ========== SECTION TITLE ========== */
+      .section-title {
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--text-faint);
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        padding: 0 18px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .section-title .count {
+        background: var(--bg-3);
+        color: var(--text-dim);
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      /* ========== LIST / CARD ========== */
+      .list {
+        padding: 0 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .course-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        text-align: left;
+        width: 100%;
+        transition:
+          transform 0.15s,
+          border-color 0.2s,
+          background 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+      .course-card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: var(--course-color, var(--accent));
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .course-card:hover::before {
+        opacity: 1;
+      }
+      .course-card:hover {
+        background: var(--card-hover);
+        border-color: var(--border-2);
+      }
+      .course-card:active {
+        transform: scale(0.985);
+      }
+      .course-thumb {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        font-size: 24px;
+        background: var(--course-bg, rgba(249, 115, 22, 0.12));
+        border: 1px solid var(--course-border, rgba(249, 115, 22, 0.3));
+      }
+      .course-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .course-title {
+        font-size: 16px;
+        font-weight: 800;
+        margin-bottom: 4px;
+        letter-spacing: -0.2px;
+      }
+      .course-meta {
+        font-size: 12px;
+        color: var(--text-dim);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .course-meta .dot {
+        opacity: 0.4;
+      }
+      .progress-bar {
+        margin-top: 10px;
+        height: 5px;
+        background: var(--bg-3);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        border-radius: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--course-color, var(--accent)),
+          var(--course-color-2, var(--accent-2))
+        );
+        transition: width 0.4s ease;
+      }
+      .course-arrow {
+        color: var(--text-faint);
+        flex-shrink: 0;
+      }
+
+      /* ========== EXAM QUIZ VIEW ========== */
+      .quiz-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--bg);
+        opacity: 0.96;
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+      .icon-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--bg-3);
+        border: 1px solid var(--border);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        transition: all 0.2s;
+      }
+      .icon-btn:hover {
+        background: var(--card-hover);
+        border-color: var(--border-2);
+      }
+      .icon-btn:active {
+        transform: scale(0.95);
+      }
+      .quiz-header-info {
+        flex: 1;
+        text-align: center;
+        min-width: 0;
+      }
+      .quiz-header-title {
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .quiz-header-count {
+        font-size: 11px;
+        color: var(--text-dim);
+        margin-top: 1px;
+        font-weight: 600;
+      }
+
+      .quiz-progress {
+        height: 3px;
+        background: var(--bg-3);
+        position: sticky;
+        top: 65px;
+        z-index: 19;
+      }
+      .quiz-progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        transition: width 0.3s ease;
+      }
+
+      .quiz-body {
+        padding: 22px 18px 30px;
+        flex: 1;
+        max-width: 720px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      /* Plate header — the timeline vibe from the screenshot */
+      .plate-rail {
+        position: relative;
+        padding-left: 26px;
+        margin-bottom: 22px;
+      }
+      .plate-rail::before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 6px;
+        bottom: -18px;
+        width: 1.5px;
+        background: linear-gradient(
+          180deg,
+          rgba(245, 159, 11, 0.45),
+          rgba(245, 159, 11, 0.08)
+        );
+      }
+      .plate-dot {
+        position: absolute;
+        left: 4px;
+        top: 6px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--blue);
+        box-shadow: 0 0 0 3px rgba(245, 159, 11, 0.15);
+      }
+      .plate-label {
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 1.6px;
+        color: var(--blue-soft);
+        text-transform: uppercase;
+        margin-bottom: 6px;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      }
+      .plate-title {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+        line-height: 1.15;
+        color: var(--text);
+      }
+      .plate-section {
+        margin-top: 8px;
+        font-size: 13px;
+        color: var(--text-dim);
+        font-family: Georgia, serif;
+        font-style: italic;
+      }
+
+      /* Question tag row */
+      .q-tag-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .q-tag-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .q-number {
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--blue-soft);
+        letter-spacing: 0.6px;
+        padding: 4px 9px;
+        border: 1px solid rgba(245, 159, 11, 0.28);
+        border-radius: 6px;
+        background: rgba(245, 159, 11, 0.06);
+      }
+      .q-plate-tag {
+        display: block;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        color: var(--blue-soft);
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        padding: 0;
+        opacity: 0.9;
+      }
+      .q-plate-tag::before {
+        content: "▸ ";
+        opacity: 0.6;
+      }
+      .q-topic {
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+        padding: 4px 9px;
+        border-radius: 6px;
+        color: var(--blue-soft);
+        background: rgba(245, 159, 11, 0.1);
+        text-transform: uppercase;
+      }
+      .q-meta-badges {
+        display: flex;
+        gap: 6px;
+      }
+      .meta-badge.streak {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        padding: 4px 9px;
+        border-radius: 7px;
+        text-transform: uppercase;
+        color: var(--yellow);
+        background: rgba(245, 184, 0, 0.14);
+      }
+
+      /* Question text — serif */
+      .q-text {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 1.35;
+        margin-bottom: 20px;
+        color: var(--text);
+        letter-spacing: -0.1px;
+      }
+
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .option {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        background: var(--card);
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 16px;
+        text-align: left;
+        font-size: 14.5px;
+        line-height: 1.5;
+        color: var(--text);
+        transition: all 0.18s;
+        width: 100%;
+      }
+      .option:hover:not(.locked) {
+        border-color: var(--blue);
+        background: var(--card-hover);
+      }
+      .option:active:not(.locked) {
+        transform: scale(0.99);
+      }
+      .option .letter {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        background: var(--bg-3);
+        border: 1px solid var(--border);
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--text-dim);
+        flex-shrink: 0;
+        transition: all 0.2s;
+      }
+      .option.correct {
+        background: var(--green-bg);
+        border-color: var(--green-border);
+      }
+      .option.correct .letter {
+        background: var(--green);
+        color: #fff;
+        border-color: var(--green);
+      }
+      .option.wrong {
+        background: var(--red-bg);
+        border-color: var(--red-border);
+      }
+      .option.wrong .letter {
+        background: var(--red);
+        color: #fff;
+        border-color: var(--red);
+      }
+      .option.locked {
+        cursor: default;
+      }
+
+      .result-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13.5px;
+        font-weight: 800;
+        margin-bottom: 16px;
+        padding: 11px 15px;
+        border-radius: 11px;
+        letter-spacing: 0.2px;
+        animation: slideDown 0.25s ease;
+      }
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .result-row.correct {
+        color: var(--green);
+        background: rgba(46, 204, 113, 0.08);
+        border: 1px solid var(--green-border);
+      }
+      .result-row.wrong {
+        color: var(--red);
+        background: rgba(231, 76, 60, 0.08);
+        border: 1px solid var(--red-border);
+      }
+
+      .action-btns {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
+      .action-btn {
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: transparent;
+        border: 1px solid var(--border-2);
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        transition: all 0.2s;
+        color: var(--text);
+      }
+      .action-btn:hover {
+        border-color: var(--blue);
+        background: rgba(245, 159, 11, 0.06);
+      }
+      .action-btn.active {
+        background: rgba(245, 159, 11, 0.12);
+        border-color: var(--blue);
+        color: var(--blue-soft);
+      }
+
+      /* Explanation box — bordered like screenshot */
+      .explanation {
+        background: rgba(245, 159, 11, 0.03);
+        border: 1px solid rgba(245, 159, 11, 0.18);
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin-bottom: 20px;
+        animation: slideDown 0.25s ease;
+      }
+      .explanation-label {
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+        color: var(--blue-soft);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .explanation-label::before {
+        content: "";
+        display: inline-block;
+        width: 16px;
+        height: 1px;
+        background: var(--blue-soft);
+      }
+      .explanation.why-not {
+        background: rgba(249, 115, 22, 0.03);
+        border-color: rgba(249, 115, 22, 0.18);
+      }
+      .explanation.why-not .explanation-label {
+        color: #c084fc;
+      }
+      .explanation.why-not .explanation-label::before {
+        background: #c084fc;
+      }
+      .explanation-text {
+        font-size: 14px;
+        line-height: 1.7;
+        color: var(--text-dim);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      .explanation-text strong {
+        color: var(--text);
+        font-weight: 700;
+      }
+      .explanation-text br {
+        line-height: 1.7;
+      }
+
+      .q-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 22px;
+        padding: 14px;
+        background: var(--bg-2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+      }
+      .q-nav-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: var(--bg-3);
+        border: 1px solid var(--border);
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--text-dim);
+        transition: all 0.15s;
+      }
+      .q-nav-btn:hover {
+        border-color: var(--border-2);
+        color: var(--text);
+      }
+      .q-nav-btn.current {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #fff;
+        border-color: transparent;
+        transform: scale(1.05);
+      }
+      .q-nav-btn.answered-correct {
+        background: var(--green-bg);
+        color: var(--green);
+        border-color: var(--green-border);
+      }
+      .q-nav-btn.answered-wrong {
+        background: var(--red-bg);
+        color: var(--red);
+        border-color: var(--red-border);
+      }
+
+      .nav-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .nav-btn {
+        flex: 1;
+        padding: 15px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 800;
+        background: var(--bg-3);
+        border: 1px solid var(--border);
+        transition: all 0.2s;
+        letter-spacing: 0.2px;
+      }
+      .nav-btn:hover:not(:disabled) {
+        background: var(--card-hover);
+        border-color: var(--border-2);
+      }
+      .nav-btn.primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border-color: transparent;
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(249, 115, 22, 0.3);
+      }
+      .nav-btn.primary:hover:not(:disabled) {
+        box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+        transform: translateY(-1px);
+      }
+      .nav-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      /* ========== FINISH ========== */
+      .finish-card {
+        margin: 20px 18px;
+        padding: 32px 24px;
+        background: linear-gradient(
+          135deg,
+          rgba(249, 115, 22, 0.08),
+          rgba(245, 158, 11, 0.08)
+        );
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        text-align: center;
+      }
+      .finish-emoji {
+        font-size: 56px;
+        margin-bottom: 12px;
+        display: block;
+      }
+      .finish-title {
+        font-size: 24px;
+        font-weight: 800;
+        margin-bottom: 8px;
+        letter-spacing: -0.4px;
+      }
+      .finish-sub {
+        font-size: 14px;
+        color: var(--text-dim);
+        margin-bottom: 24px;
+        line-height: 1.6;
+      }
+      .finish-score {
+        font-size: 52px;
+        font-weight: 900;
+        letter-spacing: -1.5px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+      .finish-score-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-dim);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 26px;
+      }
+      .finish-btns {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* ========== EMPTY ========== */
+      .empty-state {
+        text-align: center;
+        padding: 60px 24px;
+        color: var(--text-dim);
+        font-size: 14px;
+      }
+      .empty-state .emoji {
+        font-size: 44px;
+        margin-bottom: 14px;
+        display: block;
+        opacity: 0.6;
+      }
+      .empty-state .title {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .empty-state .desc {
+        font-size: 13px;
+        color: var(--text-dim);
+        max-width: 300px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+
+      /* ========== TOAST ========== */
+      .toast {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: var(--bg-3);
+        border: 1px solid var(--border-2);
+        padding: 12px 22px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 700;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.3s;
+        z-index: 100;
+        white-space: nowrap;
+        box-shadow: var(--shadow);
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      @media (min-width: 700px) {
+        #app {
+          max-width: 720px;
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div class="toast" id="toast"></div>
+
+    <script>
+      /* =====================================================================
+         ALIFO — GIT ALIF MED PAST YEAR EXAMS (PC-2)
+         Replace placeholder questions with your actual Alif Med GIT exams.
+         ===================================================================== */
+      const QUIZ_DATA = [
+        /* ===================== 1. ANATOMY ===================== */
+        {
+          id: "alifo-git-anat-gross-2024",
+          subject: "Anatomy",
+          subtopic: "Gross",
+          year: 2024,
+          title: "Anatomy Gross 2024 (Placeholder)",
+          icon: "🫀",
+          questions: [
+            {
+              q: "1) [PLACEHOLDER] Paste real Alifo GIT Gross Anatomy 2024 questions here.",
+              options: [
+                { letter: "A", text: "Option A" },
+                { letter: "B", text: "Option B" },
+                { letter: "C", text: "Option C" },
+                { letter: "D", text: "Option D" },
+              ],
+              correct: "A",
+              explanation: "<strong>Placeholder.</strong><br><br>Replace this questions array with real Alifo GIT Gross Anatomy 2024 questions.",
+            },
+          ],
+        },
+        {
+          id: "alifo-git-anat-gross-2023",
+          subject: "Anatomy",
+          subtopic: "Gross",
+          year: 2023,
+          title: "Anatomy Gross 2023 (Placeholder)",
+          icon: "🫀",
+          questions: [
+            {
+              q: "1) [PLACEHOLDER] Paste real Alifo GIT Gross Anatomy 2023 questions here.",
+              options: [
+                { letter: "A", text: "Option A" },
+                { letter: "B", text: "Option B" },
+                { letter: "C", text: "Option C" },
+                { letter: "D", text: "Option D" },
+              ],
+              correct: "A",
+              explanation: "<strong>Placeholder.</strong><br><br>Replace this questions array with real Alifo GIT Gross Anatomy 2023 questions.",
+            },
+          ],
+        },
+        {
+          id: "alifo-git-anat-histo-2024",
+          subject: "Anatomy",
+          subtopic: "Histology",
+          year: 2024,
+          title: "Histology 2024 (Placeholder)",
+          icon: "🔬",
+          questions: [
+            {
+              q: "1) [PLACEHOLDER] Paste real Alifo GIT Histology 2024 questions here.",
+              options: [
+                { letter: "A", text: "Option A" },
+                { letter: "B", text: "Option B" },
+                { letter: "C", text: "Option C" },
+                { letter: "D", text: "Option D" },
+              ],
+              correct: "A",
+              explanation: "<strong>Placeholder.</strong><br><br>Replace this questions array with real Alifo GIT Histology 2024 questions.",
+            },
+          ],
+        },
+        {
+          id: "alifo-git-anat-histo-2023",
+          subject: "Anatomy",
+          subtopic: "Histology",
+          year: 2023,
+          title: "Histology 2023 (Placeholder)",
+          icon: "🔬",
+          questions: [
+            {
+              q: "1) [PLACEHOLDER] Paste real Alifo GIT Histology 2023 questions here.",
+              options: [
+                { letter: "A", text: "Option A" },
+                { letter: "B", text: "Option B" },
+                { letter: "C", text: "Option C" },
+                { letter: "D", text: "Option D" },
+              ],
+              correct: "A",
+              explanation: "<strong>Placeholder.</strong><br><br>Replace this questions array with real Alifo GIT Histology 2023 questions.",
+            },
+          ],
+        },
+        {
+          id: "alifo-git-anat-embryo-2024",
+          subject: "Anatomy",
+          subtopic: "Embryology",
+          year: 2024,
+          title: "Embryology 2024 (Placeholder)",
+          icon: "🧬",
+          questions: [
+            {
+              q: "1) [PLACEHOLDER] Paste real Alifo GIT Embryology 2024 questions here.",
+              options: [
+                { letter: "A", text: "Option A" },
+                { letter: "B", text: "Option B" },
+                { letter: "C", text: "Option C" },
+                { letter: "D", text: "Option D" },
+              ],
+              correct: "A",
+              explanation: "<strong>Placeholder.</strong><br><br>Replace this questions array with real Alifo GIT Embryology 2024 questions.",
+            },
+          ],
+        },
+
+        /* ===================== 2. PHYSIOLOGY ===================== */
+        {
+          id: "alifo-git-physio-2024",
+          subject: "Physiology",
+          year: 2024,
+          title: "Physiology 2024 (Placeholder)",
+          icon: "⚡",
+          questions: [
+            {
+              q: "1) [PLACEHOLDER] Paste real Alifo GIT Physiology 2024 questions here.",
+              options: [
+                { letter: "A", text: "Option A" },
+                { letter: "B", text: "Option B" },
+                { letter: "C", text: "Option C" },
+                { letter: "D", text: "Option D" },
+              ],
+              correct: "A",
+              explanation: "<strong>Placeholder.</strong><br><br>Replace with real Alifo GIT Physiology 2024 questions.",
+            },
+          ],
+        },
+        {
+          id: "alifo-git-physio-2023",
+          subject: "Physiology",
+          year: 2023,
+          title: "Physiology 2023 (Placeholder)",
+          icon: "⚡",
+          questions: [
+            {
+              q: "1) [PLACEHOLDER] Paste real Alifo GIT Physiology 2023 questions here.",
+              options: [
+                { letter: "A", text: "Option A" },
+                { letter: "B", text: "Option B" },
+                { letter: "C", text: "Option C" },
+                { letter: "D", text: "Option D" },
+              ],
+              correct: "A",
+              explanation: "<strong>Placeholder.</strong><br><br>Replace with real Alifo GIT Physiology 2023 questions.",
+            },
+          ],
+        },
+
+        /* ===================== 3. PATHOLOGY ===================== */
+        {
+          id: "alifo-git-path-2024",
+          subject: "Pathology",
+          year: 2024,
+          title: "Pathology 2024 (Placeholder)",
+          icon: "🔬",
+          questions: [
+            {
+              q: "1) [PLACEHOLDER] Paste real Alifo GIT Pathology 2024 questions here.",
+              options: [
+                { letter: "A", text: "Option A" },
+                { letter: "B", text: "Option B" },
+                { letter: "C", text: "Option C" },
+                { letter: "D", text: "Option D" },
+              ],
+              correct: "A",
+              explanation: "<strong>Placeholder.</strong><br><br>Replace with real Alifo GIT Pathology 2024 questions.",
+            },
+          ],
+        },
+        {
+          id: "alifo-git-path-2023",
+          subject: "Pathology",
+          year: 2023,
+          title: "Pathology 2023 (Placeholder)",
+          icon: "🔬",
+          questions: [
+            {
+              q: "1) [PLACEHOLDER] Paste real Alifo GIT Pathology 2023 questions here.",
+              options: [
+                { letter: "A", text: "Option A" },
+                { letter: "B", text: "Option B" },
+                { letter: "C", text: "Option C" },
+                { letter: "D", text: "Option D" },
+              ],
+              correct: "A",
+              explanation: "<strong>Placeholder.</strong><br><br>Replace with real Alifo GIT Pathology 2023 questions.",
+            },
+          ],
+        },
+
+        /* ===================== 4. PHARMACOLOGY ===================== */
+        {
+          id: "alifo-git-pharm-2024",
+          subject: "Pharmacology",
+          year: 2024,
+          title: "Pharmacology 2024 (Placeholder)",
+          icon: "💊",
+          questions: [
+            {
+              q: "1) [PLACEHOLDER] Paste real Alifo GIT Pharmacology 2024 questions here.",
+              options: [
+                { letter: "A", text: "Option A" },
+                { letter: "B", text: "Option B" },
+                { letter: "C", text: "Option C" },
+                { letter: "D", text: "Option D" },
+              ],
+              correct: "A",
+              explanation: "<strong>Placeholder.</strong><br><br>Replace with real Alifo GIT Pharmacology 2024 questions.",
+            },
+          ],
+        },
+
+        /* ===================== 5. MICROBIOLOGY ===================== */
+        {
+          id: "alifo-git-micro-2024",
+          subject: "Microbiology",
+          year: 2024,
+          title: "Microbiology 2024 (Placeholder)",
+          icon: "🦠",
+          questions: [
+            {
+              q: "1) [PLACEHOLDER] Paste real Alifo GIT Microbiology 2024 questions here.",
+              options: [
+                { letter: "A", text: "Option A" },
+                { letter: "B", text: "Option B" },
+                { letter: "C", text: "Option C" },
+                { letter: "D", text: "Option D" },
+              ],
+              correct: "A",
+              explanation: "<strong>Placeholder.</strong><br><br>Replace with real Alifo GIT Microbiology 2024 questions.",
+            },
+          ],
+        },
+        {
+          id: "alifo-git-micro-2023",
+          subject: "Microbiology",
+          year: 2023,
+          title: "Microbiology 2023 (Placeholder)",
+          icon: "🦠",
+          questions: [
+            {
+              q: "1) [PLACEHOLDER] Paste real Alifo GIT Microbiology 2023 questions here.",
+              options: [
+                { letter: "A", text: "Option A" },
+                { letter: "B", text: "Option B" },
+                { letter: "C", text: "Option C" },
+                { letter: "D", text: "Option D" },
+              ],
+              correct: "A",
+              explanation: "<strong>Placeholder.</strong><br><br>Replace with real Alifo GIT Microbiology 2023 questions.",
+            },
+          ],
+        },
+
+        /* ===================== 6. PARASITOLOGY ===================== */
+        {
+          id: "alifo-git-para-2024",
+          subject: "Parasitology",
+          year: 2024,
+          title: "Parasitology 2024 (Placeholder)",
+          icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity="0.25" fill="#fbbf24" stroke="none"/><path d="M8.5 16.5c-1.5-1.5-1-4 1-5s4-0.5 5-2.5 0-4-2-4.5"/><path d="M12.5 4.5c1.5 0 2.5 1.2 2 2.5"/><circle cx="11.5" cy="6.2" r="0.8" fill="#fbbf24" stroke="none"/><path d="M14.5 19c1.8-0.8 2.5-2.8 1.5-4.5-0.9-1.5-2.8-1.5-3.8-0.2"/><path d="M6.5 11.5c-0.8 1-1 2.5-0.2 3.8"/></svg>`,
+          questions: [
+            {
+              q: "1) [PLACEHOLDER] Paste real Alifo GIT Parasitology 2024 questions here.",
+              options: [
+                { letter: "A", text: "Option A" },
+                { letter: "B", text: "Option B" },
+                { letter: "C", text: "Option C" },
+                { letter: "D", text: "Option D" },
+              ],
+              correct: "A",
+              explanation: "<strong>Placeholder.</strong><br><br>Replace with real Alifo GIT Parasitology 2024 questions.",
+            },
+          ],
+        },
+        {
+          id: "alifo-git-para-2023",
+          subject: "Parasitology",
+          year: 2023,
+          title: "Parasitology 2023 (Placeholder)",
+          icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity="0.25" fill="#fbbf24" stroke="none"/><path d="M8.5 16.5c-1.5-1.5-1-4 1-5s4-0.5 5-2.5 0-4-2-4.5"/><path d="M12.5 4.5c1.5 0 2.5 1.2 2 2.5"/><circle cx="11.5" cy="6.2" r="0.8" fill="#fbbf24" stroke="none"/><path d="M14.5 19c1.8-0.8 2.5-2.8 1.5-4.5-0.9-1.5-2.8-1.5-3.8-0.2"/><path d="M6.5 11.5c-0.8 1-1 2.5-0.2 3.8"/></svg>`,
+          questions: [
+            {
+              q: "1) [PLACEHOLDER] Paste real Alifo GIT Parasitology 2023 questions here.",
+              options: [
+                { letter: "A", text: "Option A" },
+                { letter: "B", text: "Option B" },
+                { letter: "C", text: "Option C" },
+                { letter: "D", text: "Option D" },
+              ],
+              correct: "A",
+              explanation: "<strong>Placeholder.</strong><br><br>Replace with real Alifo GIT Parasitology 2023 questions.",
+            },
+          ],
+        },
+
+        /* ===================== 7. BIOCHEMISTRY ===================== */
+        {
+          id: "alifo-git-biochem-2024",
+          subject: "Biochemistry",
+          year: 2024,
+          title: "Biochemistry 2024 (Placeholder)",
+          icon: "🧬",
+          questions: [
+            {
+              q: "1) [PLACEHOLDER] Paste real Alifo GIT Biochemistry 2024 questions here.",
+              options: [
+                { letter: "A", text: "Option A" },
+                { letter: "B", text: "Option B" },
+                { letter: "C", text: "Option C" },
+                { letter: "D", text: "Option D" },
+              ],
+              correct: "A",
+              explanation: "<strong>Placeholder.</strong><br><br>Replace with real Alifo GIT Biochemistry 2024 questions.",
+            },
+          ],
+        },
+        {
+          id: "alifo-git-biochem-2023",
+          subject: "Biochemistry",
+          year: 2023,
+          title: "Biochemistry 2023 (Placeholder)",
+          icon: "🧬",
+          questions: [
+            {
+              q: "1) [PLACEHOLDER] Paste real Alifo GIT Biochemistry 2023 questions here.",
+              options: [
+                { letter: "A", text: "Option A" },
+                { letter: "B", text: "Option B" },
+                { letter: "C", text: "Option C" },
+                { letter: "D", text: "Option D" },
+              ],
+              correct: "A",
+              explanation: "<strong>Placeholder.</strong><br><br>Replace with real Alifo GIT Biochemistry 2023 questions.",
+            },
+          ],
+        },
+      ];
+
+      const COURSE_STYLE = {
+        Anatomy: {
+          icon: "🫀",
+          color: "#f97316",
+          color2: "#ef4444",
+          bg: "rgba(249,115,22,0.14)",
+          border: "rgba(249,115,22,0.32)",
+        },
+        Physiology: {
+          icon: "⚡",
+          color: "#fb923c",
+          color2: "#f59e0b",
+          bg: "rgba(251,146,60,0.14)",
+          border: "rgba(251,146,60,0.32)",
+        },
+        Pathology: {
+          icon: "🔬",
+          color: "#e11d48",
+          color2: "#f97316",
+          bg: "rgba(225,29,72,0.13)",
+          border: "rgba(225,29,72,0.32)",
+        },
+        Pharmacology: {
+          icon: "💊",
+          color: "#10b981",
+          color2: "#059669",
+          bg: "rgba(16,185,129,0.13)",
+          border: "rgba(16,185,129,0.32)",
+        },
+        Microbiology: {
+          icon: "🦠",
+          color: "#84cc16",
+          color2: "#16a34a",
+          bg: "rgba(132,204,22,0.12)",
+          border: "rgba(132,204,22,0.30)",
+        },
+        Parasitology: {
+          icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity="0.25" fill="#fbbf24" stroke="none"/><path d="M8.5 16.5c-1.5-1.5-1-4 1-5s4-0.5 5-2.5 0-4-2-4.5"/><path d="M12.5 4.5c1.5 0 2.5 1.2 2 2.5"/><circle cx="11.5" cy="6.2" r="0.8" fill="#fbbf24" stroke="none"/><path d="M14.5 19c1.8-0.8 2.5-2.8 1.5-4.5-0.9-1.5-2.8-1.5-3.8-0.2"/><path d="M6.5 11.5c-0.8 1-1 2.5-0.2 3.8"/></svg>`,
+          color: "#ca8a04",
+          color2: "#f59e0b",
+          bg: "rgba(202,138,4,0.14)",
+          border: "rgba(202,138,4,0.35)",
+        },
+        Biochemistry: {
+          icon: "🧬",
+          color: "#f59e0b",
+          color2: "#d97706",
+          bg: "rgba(245,158,11,0.13)",
+          border: "rgba(245,158,11,0.32)",
+        },
+      };
+      const SUBTOPIC_STYLE = {
+        Gross: {
+          icon: "🫀",
+          color: "#f97316",
+          color2: "#ef4444",
+          bg: "rgba(249,115,22,0.14)",
+          border: "rgba(249,115,22,0.32)",
+        },
+        Histology: {
+          icon: "🔬",
+          color: "#f59e0b",
+          color2: "#d97706",
+          bg: "rgba(245,158,11,0.14)",
+          border: "rgba(245,158,11,0.32)",
+        },
+        Embryology: {
+          icon: "🧬",
+          color: "#fb923c",
+          color2: "#f59e0b",
+          bg: "rgba(251,146,60,0.14)",
+          border: "rgba(251,146,60,0.32)",
+        },
+      };
+      function getCourseStyle(subject) {
+        return (
+          COURSE_STYLE[subject] || {
+            icon: "📘",
+            color: "#f97316",
+            color2: "#f59e0b",
+            bg: "rgba(249,115,22,0.12)",
+            border: "rgba(249,115,22,0.3)",
+          }
+        );
+      }
+      function getSubtopicStyle(subtopic) {
+        return (
+          SUBTOPIC_STYLE[subtopic] || {
+            icon: "📘",
+            color: "#f97316",
+            color2: "#f59e0b",
+            bg: "rgba(249,115,22,0.12)",
+            border: "rgba(249,115,22,0.3)",
+          }
+        );
+      }
+
+      /* =====================================================================
+                       STORAGE
+                       ===================================================================== */
+      const STORAGE_KEY = "git_alifo_progress_v1";
+
+      function loadProgress() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        } catch {
+          return {};
+        }
+      }
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+        } catch {}
+      }
+
+      const state = {
+        view: "courses",
+        course: null,
+        subtopic: null,
+        exam: null,
+        qIndex: 0,
+        showExplanation: false,
+        showWhyNot: false,
+        streak: 0,
+        startTime: null,
+        progress: loadProgress(),
+      };
+
+      /* =====================================================================
+                       HELPERS
+                       ===================================================================== */
+      function getExamProgress(exam) {
+        const p = state.progress[exam.id] || {};
+        const answered = Object.keys(p).length;
+        const correct = Object.values(p).filter((v) => v.correct).length;
+        return { answered, correct, total: exam.questions.length };
+      }
+      function getCourseProgress(subject) {
+        const exams = QUIZ_DATA.filter((e) => e.subject === subject);
+        const total = exams.reduce((s, e) => s + e.questions.length, 0);
+        const answered = exams.reduce(
+          (s, e) => s + Object.keys(state.progress[e.id] || {}).length,
+          0,
+        );
+        const correct = exams.reduce(
+          (s, e) =>
+            s +
+            Object.values(state.progress[e.id] || {}).filter((v) => v.correct)
+              .length,
+          0,
+        );
+        return { answered, correct, total, examsCount: exams.length };
+      }
+      function getSubtopicProgress(subject, subtopic) {
+        const exams = QUIZ_DATA.filter(
+          (e) => e.subject === subject && e.subtopic === subtopic,
+        );
+        const total = exams.reduce((s, e) => s + e.questions.length, 0);
+        const answered = exams.reduce(
+          (s, e) => s + Object.keys(state.progress[e.id] || {}).length,
+          0,
+        );
+        const correct = exams.reduce(
+          (s, e) =>
+            s +
+            Object.values(state.progress[e.id] || {}).filter((v) => v.correct)
+              .length,
+          0,
+        );
+        return { answered, correct, total, examsCount: exams.length };
+      }
+      function escapeHtml(s) {
+        return String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => t.classList.remove("show"), 1800);
+      }
+      function getSubjects() {
+        return [...new Set(QUIZ_DATA.map((e) => e.subject))];
+      }
+      function getSubtopics(subject) {
+        return [
+          ...new Set(
+            QUIZ_DATA.filter((e) => e.subject === subject && e.subtopic).map(
+              (e) => e.subtopic,
+            ),
+          ),
+        ];
+      }
+      function subjectHasSubtopics(subject) {
+        return getSubtopics(subject).length > 0;
+      }
+
+      /* =====================================================================
+                       RENDER
+                       ===================================================================== */
+      function render() {
+        if (state.view === "quiz") return renderQuiz();
+        if (state.view === "finish") return renderFinish();
+        if (state.view === "exams") return renderExams();
+        if (state.view === "subtopics") return renderSubtopics();
+        renderHome();
+      }
+
+      /* ================= HOME ================= */
+      function renderHome() {
+        const subjects = getSubjects();
+        const totalQuestions = QUIZ_DATA.reduce(
+          (s, e) => s + e.questions.length,
+          0,
+        );
+        const totalExams = QUIZ_DATA.length;
+        const totalAnswered = QUIZ_DATA.reduce(
+          (s, e) => s + Object.keys(state.progress[e.id] || {}).length,
+          0,
+        );
+
+        app.innerHTML = `
+          <header class="topbar">
+            <div class="logo-wrap">
+              <a class="icon-btn" href="index.html" title="Back to GIT" style="text-decoration:none;margin-right:4px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+              </a>
+              <div class="logo-badge">📘</div>
+              <div>
+                <div class="logo-text">Alifo</div>
+                <div class="logo-sub">GIT Alif Med past year exams</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="icon-btn" id="themeToggle" title="Toggle theme">
+                <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                </svg>
+              </button>
+              <button class="icon-btn" id="resetAllBtn" title="Reset all Alifo progress" style="background:rgba(231,76,60,0.12);border-color:rgba(231,76,60,0.35);color:#e74c3c;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/>
+                  <path d="M3 3v5h5"/>
+                </svg>
+              </button>
+              <div class="avatar">AL</div>
+            </div>
+          </header>
+
+          <div class="hero">
+            <div class="hero-title">Alif Med Exams 📘</div>
+            <div class="hero-sub">${totalExams} exams across ${subjects.length} subjects · ${totalQuestions} questions</div>
+            ${
+              totalAnswered > 0
+                ? `
+              <div style="margin-top:14px;">
+                <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--text-dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;">
+                  <span>Overall Progress</span>
+                  <span>${Math.round((totalAnswered / totalQuestions) * 100)}%</span>
+                </div>
+                <div class="progress-bar" style="height:8px;">
+                  <div class="progress-fill" style="width:${(totalAnswered / totalQuestions) * 100}%;"></div>
+                </div>
+              </div>
+            `
+                : ""
+            }
+          </div>
+
+          <div class="section-title">
+            SUBJECTS
+            <span class="count">${subjects.length}</span>
+          </div>
+
+          <div class="list">
+            ${subjects.map(renderSubjectCard).join("")}
+          </div>
+        `;
+
+        bindHomeEvents();
+      }
+
+      function renderSubjectCard(subject) {
+        const style = getCourseStyle(subject);
+        const p = getCourseProgress(subject);
+        const pct = p.total ? Math.round((p.answered / p.total) * 100) : 0;
+        const hasSub = subjectHasSubtopics(subject);
+        return `
+          <button class="course-card"
+                  data-subject="${escapeHtml(subject)}"
+                  style="--course-color:${style.color};--course-color-2:${style.color2};--course-bg:${style.bg};--course-border:${style.border};">
+            <div class="course-thumb" style="background:${style.bg};border-color:${style.border};">${style.icon}</div>
+            <div class="course-body">
+              <div class="course-title">${escapeHtml(subject)}</div>
+              <div class="course-meta">
+                ${p.examsCount} ${p.examsCount === 1 ? "exam" : "exams"}
+                <span class="dot">·</span>
+                ${p.total} questions
+                ${hasSub ? `<span class="dot">·</span>${getSubtopics(subject).join(", ")}` : ""}
+                ${p.answered > 0 ? `<span class="dot">·</span>${p.correct} correct` : ""}
+              </div>
+              ${p.answered > 0 ? `<div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>` : ""}
+            </div>
+            <svg class="course-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        `;
+      }
+
+      function bindHomeEvents() {
+        const resetAllBtn = document.getElementById("resetAllBtn");
+        if (resetAllBtn) {
+          resetAllBtn.addEventListener("click", () => {
+            const totalAnswered = Object.values(state.progress).reduce(
+              (s, exam) => s + Object.keys(exam).length,
+              0,
+            );
+            if (totalAnswered === 0) {
+              showToast("No progress to reset");
+              return;
+            }
+            if (
+              !confirm(
+                `Reset ALL Alifo progress?\n\nThis will clear ${totalAnswered} answered question${totalAnswered === 1 ? "" : "s"} across all subjects and exams. This cannot be undone.`,
+              )
+            )
+              return;
+            localStorage.removeItem(STORAGE_KEY);
+            state.progress = {};
+            state.streak = 0;
+            state.startTime = null;
+            showToast("✓ All Alifo progress reset");
+            render();
+          });
+        }
+
+        document.querySelectorAll("[data-subject]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const subject = el.dataset.subject;
+            state.course = subject;
+            if (subjectHasSubtopics(subject)) {
+              state.view = "subtopics";
+            } else {
+              state.view = "exams";
+            }
+            render();
+            window.scrollTo(0, 0);
+          });
+        });
+        bindThemeToggle();
+      }
+
+      /* ================= SUBTOPICS ================= */
+      function renderSubtopics() {
+        const subject = state.course;
+        const style = getCourseStyle(subject);
+        const subtopics = getSubtopics(subject);
+
+        app.innerHTML = `
+          <header class="topbar">
+            <div class="logo-wrap">
+              <button class="icon-btn" id="backBtn" title="Back" style="margin-right:4px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+              </button>
+              <div class="logo-badge" style="background:linear-gradient(135deg, ${style.color}, ${style.color2});">${style.icon}</div>
+              <div>
+                <div class="logo-text">${escapeHtml(subject)}</div>
+                <div class="logo-sub">Choose a subtopic</div>
+              </div>
+            </div>
+            <div class="avatar">AL</div>
+          </header>
+
+          <div class="crumbs">
+            <span class="crumb link" data-crumb="home">Alifo</span>
+            <span class="crumb-sep">›</span>
+            <span class="crumb current">${escapeHtml(subject)}</span>
+          </div>
+
+          <div class="section-title">
+            SUBTOPICS
+            <span class="count">${subtopics.length}</span>
+          </div>
+
+          <div class="list">
+            ${subtopics.map((st) => renderSubtopicCard(subject, st)).join("")}
+          </div>
+        `;
+
+        bindSubtopicEvents();
+      }
+
+      function renderSubtopicCard(subject, subtopic) {
+        const style = getSubtopicStyle(subtopic);
+        const p = getSubtopicProgress(subject, subtopic);
+        const pct = p.total ? Math.round((p.answered / p.total) * 100) : 0;
+        return `
+          <button class="course-card"
+                  data-subtopic="${escapeHtml(subtopic)}"
+                  style="--course-color:${style.color};--course-color-2:${style.color2};--course-bg:${style.bg};--course-border:${style.border};">
+            <div class="course-thumb" style="background:${style.bg};border-color:${style.border};">${style.icon}</div>
+            <div class="course-body">
+              <div class="course-title">${escapeHtml(subtopic)}</div>
+              <div class="course-meta">
+                ${p.examsCount} ${p.examsCount === 1 ? "exam" : "exams"}
+                <span class="dot">·</span>
+                ${p.total} questions
+                ${p.answered > 0 ? `<span class="dot">·</span>${p.correct} correct` : ""}
+              </div>
+              ${p.answered > 0 ? `<div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>` : ""}
+            </div>
+            <svg class="course-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        `;
+      }
+
+      function bindSubtopicEvents() {
+        document.getElementById("backBtn").addEventListener("click", () => {
+          state.view = "courses";
+          state.course = null;
+          state.subtopic = null;
+          render();
+          window.scrollTo(0, 0);
+        });
+        document.querySelectorAll("[data-crumb]").forEach((el) => {
+          el.addEventListener("click", () => {
+            state.view = "courses";
+            state.course = null;
+            state.subtopic = null;
+            render();
+            window.scrollTo(0, 0);
+          });
+        });
+        document.querySelectorAll("[data-subtopic]").forEach((el) => {
+          el.addEventListener("click", () => {
+            state.subtopic = el.dataset.subtopic;
+            state.view = "exams";
+            render();
+            window.scrollTo(0, 0);
+          });
+        });
+      }
+
+      /* ================= EXAMS LIST ================= */
+      function renderExams() {
+        const subject = state.course;
+        const subtopic = state.subtopic;
+        const style = subtopic
+          ? getSubtopicStyle(subtopic)
+          : getCourseStyle(subject);
+
+        const exams = QUIZ_DATA.filter((e) => {
+          if (e.subject !== subject) return false;
+          if (subtopic && e.subtopic !== subtopic) return false;
+          if (!subtopic && e.subtopic) return false;
+          return true;
+        }).sort((a, b) => b.year - a.year);
+
+        const title = subtopic ? `${subject} — ${subtopic}` : subject;
+
+        app.innerHTML = `
+          <header class="topbar">
+            <div class="logo-wrap">
+              <button class="icon-btn" id="backBtn" title="Back" style="margin-right:4px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+              </button>
+              <div class="logo-badge" style="background:linear-gradient(135deg, ${style.color}, ${style.color2});">${style.icon}</div>
+              <div>
+                <div class="logo-text">${escapeHtml(title)}</div>
+                <div class="logo-sub">${exams.length} ${exams.length === 1 ? "exam" : "exams"} available</div>
+              </div>
+            </div>
+            <div class="avatar">AL</div>
+          </header>
+
+          <div class="crumbs">
+            <span class="crumb link" data-crumb="home">Alifo</span>
+            <span class="crumb-sep">›</span>
+            ${
+              subtopic
+                ? `<span class="crumb link" data-crumb="subject">${escapeHtml(subject)}</span>
+                   <span class="crumb-sep">›</span>
+                   <span class="crumb current">${escapeHtml(subtopic)}</span>`
+                : `<span class="crumb current">${escapeHtml(subject)}</span>`
+            }
+          </div>
+
+          <div class="section-title">
+            PAST YEAR EXAMS
+            <span class="count">${exams.length}</span>
+          </div>
+
+          <div class="list">
+            ${
+              exams.length === 0
+                ? `<div class="empty-state">
+                   <span class="emoji">📭</span>
+                   <div class="title">No exams yet</div>
+                   <div class="desc">Add exams in the QUIZ_DATA section.</div>
+                 </div>`
+                : exams.map((e) => renderExamCard(e, style)).join("")
+            }
+          </div>
+        `;
+
+        bindExamEvents();
+      }
+
+      function renderExamCard(exam, style) {
+        const p = getExamProgress(exam);
+        const pct = p.total ? Math.round((p.answered / p.total) * 100) : 0;
+        let status = "new",
+          statusLabel = "New";
+        if (p.answered === p.total && p.total > 0) {
+          status = "done";
+          statusLabel = "Completed";
+        } else if (p.answered > 0) {
+          status = "progress";
+          statusLabel = "In Progress";
+        }
+
+        return `
+          <div style="position:relative;">
+          <button class="course-card"
+                  data-exam="${exam.id}"
+                  style="--course-color:${style.color};--course-color-2:${style.color2};--course-bg:${style.bg};--course-border:${style.border};">
+            <div class="course-thumb" style="background:${style.bg};border-color:${style.border};font-family:ui-monospace,monospace;font-size:14px;font-weight:800;color:${style.color};">
+              ${exam.year}
+            </div>
+            <div class="course-body">
+              <div class="course-title">${escapeHtml(exam.title)}</div>
+              <div class="course-meta">
+                ${
+                  p.answered > 0
+                    ? `${p.answered}/${p.total} answered · ${p.correct} correct`
+                    : `${p.total} question${p.total === 1 ? "" : "s"}`
+                }
+              </div>
+              ${p.answered > 0 ? `<div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>` : ""}
+            </div>
+            <span class="year-status ${status}" style="font-size:10px;font-weight:800;letter-spacing:0.8px;padding:4px 9px;border-radius:7px;text-transform:uppercase;flex-shrink:0;${status === "done" ? "color:var(--green);background:var(--green-bg);" : status === "progress" ? "color:var(--yellow);background:rgba(245,184,0,0.14);" : "color:var(--blue);background:rgba(245,158,11,0.14);"}">${statusLabel}</span>
+          </button>
+          ${
+            p.answered > 0
+              ? `
+            <button class="reset-exam-btn" data-reset-exam="${exam.id}" title="Reset this exam"
+              style="position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:9px;
+                     background:rgba(231,76,60,0.12);border:1px solid rgba(231,76,60,0.35);
+                     color:#e74c3c;display:grid;place-items:center;z-index:2;
+                     transition:all 0.2s;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+            </button>
+          `
+              : ""
+          }
+        </div>
+        `;
+      }
+
+      function bindExamEvents() {
+        document.getElementById("backBtn").addEventListener("click", () => {
+          if (state.subtopic) {
+            state.view = "subtopics";
+            state.subtopic = null;
+          } else {
+            state.view = "courses";
+            state.course = null;
+          }
+          render();
+          window.scrollTo(0, 0);
+        });
+        document.querySelectorAll("[data-crumb]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const target = el.dataset.crumb;
+            if (target === "home") {
+              state.view = "courses";
+              state.course = null;
+              state.subtopic = null;
+            } else if (target === "subject") {
+              state.view = "subtopics";
+              state.subtopic = null;
+            }
+            render();
+            window.scrollTo(0, 0);
+          });
+        });
+        document.querySelectorAll("[data-reset-exam]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const examId = btn.dataset.resetExam;
+            const exam = QUIZ_DATA.find((ex) => ex.id === examId);
+            if (!exam) return;
+            const p = state.progress[examId] || {};
+            const answered = Object.keys(p).length;
+            if (answered === 0) return;
+            if (
+              !confirm(
+                `Reset progress for "${exam.title}"?\n\nThis will clear ${answered} answered question${answered === 1 ? "" : "s"} for this exam only.`,
+              )
+            )
+              return;
+            delete state.progress[examId];
+            saveProgress();
+            showToast("✓ Exam progress reset");
+            render();
+          });
+        });
+
+        document.querySelectorAll("[data-exam]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const exam = QUIZ_DATA.find((e) => e.id === el.dataset.exam);
+            if (!exam) return;
+            state.exam = exam;
+            const p = state.progress[exam.id] || {};
+            const answered = Object.keys(p)
+              .map(Number)
+              .sort((a, b) => a - b);
+            state.qIndex =
+              answered.length > 0 ? answered[answered.length - 1] : 0;
+            state.showExplanation = false;
+            state.showWhyNot = false;
+            state.streak = 0;
+            state.startTime = Date.now();
+            state.view = "quiz";
+            render();
+            window.scrollTo(0, 0);
+          });
+        });
+      }
+
+      /* ================= QUIZ ================= */
+      function renderQuiz() {
+        const exam = state.exam;
+        const q = exam.questions[state.qIndex];
+        const progress = state.progress[exam.id] || {};
+        const savedAnswer = progress[state.qIndex];
+        const answered = !!savedAnswer;
+        const isCorrect = answered && savedAnswer.correct;
+        const pct = Math.round(
+          ((state.qIndex + 1) / exam.questions.length) * 100,
+        );
+
+        const optionsHTML = q.options
+          .map((opt) => {
+            let cls = "option";
+            if (answered) {
+              cls += " locked";
+              if (opt.letter === q.correct) cls += " correct";
+              else if (opt.letter === savedAnswer.chosen) cls += " wrong";
+            }
+            return `
+              <button class="${cls}" data-letter="${opt.letter}">
+                <span class="letter">${opt.letter}</span>
+                <span>${escapeHtml(opt.text)}</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        const qNavHTML = exam.questions
+          .map((_, i) => {
+            const p = progress[i];
+            let cls = "q-nav-btn";
+            if (i === state.qIndex) cls += " current";
+            else if (p)
+              cls += p.correct ? " answered-correct" : " answered-wrong";
+            return `<button class="${cls}" data-qnav="${i}">${i + 1}</button>`;
+          })
+          .join("");
+
+        const allAnswered =
+          Object.keys(progress).length === exam.questions.length;
+
+        app.innerHTML = `
+          <div class="quiz-header">
+            <button class="icon-btn" id="backBtn" title="Back">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+              </svg>
+            </button>
+            <div class="quiz-header-info">
+              <div class="quiz-header-title">${escapeHtml(exam.title)}</div>
+              <div class="quiz-header-count">Q${state.qIndex + 1} of ${exam.questions.length}</div>
+            </div>
+            <button class="icon-btn" id="closeBtn" title="Close">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M18 6L6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+          <div class="quiz-progress"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+
+          <div class="quiz-body">
+            <div class="plate-rail">
+              <span class="plate-dot"></span>
+              <div class="plate-label">${escapeHtml(exam.subject.toUpperCase())} · PASTYEAR QUIZ</div>
+              <div class="plate-title">${escapeHtml(exam.title)}</div>
+              <div class="plate-section">${escapeHtml(exam.section || "")}</div>
+            </div>
+
+            ${q.section ? `<div class="q-plate-tag">${escapeHtml(q.section)}</div>` : ""}
+            <div class="q-tag-row">
+              <div class="q-tag-left">
+                <span class="q-number">Q${state.qIndex + 1}</span>
+                <span class="q-topic">${escapeHtml(exam.topic)}</span>
+              </div>
+              <div class="q-meta-badges">
+                ${state.streak > 1 ? `<span class="meta-badge streak">🔥 ${state.streak} streak</span>` : ""}
+              </div>
+            </div>
+
+            <div class="q-text">${escapeHtml(q.q)}</div>
+            <div class="options">${optionsHTML}</div>
+
+                        ${
+                          answered
+                            ? `
+              <div class="result-row ${isCorrect ? "correct" : "wrong"}">
+                ${isCorrect ? "✓ Correct" : "✗ Incorrect — correct answer is " + q.correct}
+              </div>
+              <div class="action-btns">
+                <button class="action-btn ${state.showExplanation ? "active" : ""}" id="explBtn">
+                  ${state.showExplanation ? "Hide Explanation" : "Explanation"}
+                </button>
+                <button class="action-btn ${state.showWhyNot ? "active" : ""}" id="whyNotBtn">
+                  ${state.showWhyNot ? "Hide Why Not" : "Why not the others"}
+                </button>
+              </div>
+              ${
+                state.showExplanation
+                  ? `<div class="explanation">
+                     <div class="explanation-label">Explanation</div>
+                     <div class="explanation-text">${q.explanation || "No explanation provided."}</div>
+                   </div>`
+                  : ""
+              }
+              ${
+                state.showWhyNot
+                  ? `<div class="explanation why-not">
+                     <div class="explanation-label">Why not the others</div>
+                     <div class="explanation-text">${q.whyNot || "No details provided for the other options."}</div>
+                   </div>`
+                  : ""
+              }
+            `
+                            : ""
+                        }
+
+            <div class="q-nav">${qNavHTML}</div>
+
+            <div class="nav-buttons">
+              <button class="nav-btn" id="prevBtn" ${state.qIndex === 0 ? "disabled" : ""}>← Previous</button>
+              ${
+                state.qIndex === exam.questions.length - 1
+                  ? `<button class="nav-btn primary" id="finishBtn">${allAnswered ? "See Results →" : "Next →"}</button>`
+                  : `<button class="nav-btn primary" id="nextBtn">Next →</button>`
+              }
+            </div>
+          </div>
+        `;
+
+        bindQuizEvents();
+      }
+
+      function bindQuizEvents() {
+        const exam = state.exam;
+
+        document
+          .getElementById("backBtn")
+          .addEventListener("click", goBackToExams);
+        document
+          .getElementById("closeBtn")
+          .addEventListener("click", goBackToExams);
+
+        const progress = state.progress[exam.id] || {};
+        const answered = !!progress[state.qIndex];
+
+        if (!answered) {
+          document.querySelectorAll(".option").forEach((opt) => {
+            opt.addEventListener("click", () => pickAnswer(opt.dataset.letter));
+          });
+        }
+
+        const explBtn = document.getElementById("explBtn");
+        if (explBtn) {
+          explBtn.addEventListener("click", () => {
+            state.showExplanation = !state.showExplanation;
+            renderQuiz();
+          });
+        }
+        const whyNotBtn = document.getElementById("whyNotBtn");
+        if (whyNotBtn) {
+          whyNotBtn.addEventListener("click", () => {
+            state.showWhyNot = !state.showWhyNot;
+            renderQuiz();
+          });
+        }
+
+        document.querySelectorAll("[data-qnav]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.qIndex = parseInt(btn.dataset.qnav);
+            state.showExplanation = false;
+            state.showWhyNot = false;
+            renderQuiz();
+            window.scrollTo(0, 0);
+          });
+        });
+
+        const prev = document.getElementById("prevBtn");
+        const next = document.getElementById("nextBtn");
+        const finish = document.getElementById("finishBtn");
+        if (prev)
+          prev.addEventListener("click", () => {
+            if (state.qIndex > 0) {
+              state.qIndex--;
+              state.showExplanation = false;
+              state.showWhyNot = false;
+              renderQuiz();
+              window.scrollTo(0, 0);
+            }
+          });
+        if (next)
+          next.addEventListener("click", () => {
+            if (state.qIndex < exam.questions.length - 1) {
+              state.qIndex++;
+              state.showExplanation = false;
+              state.showWhyNot = false;
+              renderQuiz();
+              window.scrollTo(0, 0);
+            }
+          });
+        if (finish)
+          finish.addEventListener("click", () => {
+            state.view = "finish";
+            render();
+            window.scrollTo(0, 0);
+          });
+      }
+
+      function pickAnswer(chosen) {
+        const exam = state.exam;
+        const q = exam.questions[state.qIndex];
+        if (!state.progress[exam.id]) state.progress[exam.id] = {};
+        const wasCorrect = chosen === q.correct;
+        state.progress[exam.id][state.qIndex] = {
+          chosen,
+          correct: wasCorrect,
+          t: Date.now(),
+        };
+        saveProgress();
+        if (wasCorrect) {
+          state.streak = (state.streak || 0) + 1;
+          if (state.streak >= 3)
+            showToast(`🔥 ${state.streak} correct in a row!`);
+        } else {
+          state.streak = 0;
+        }
+        state.showExplanation = false;
+        state.showWhyNot = false;
+        renderQuiz();
+        setTimeout(() => {
+          const r = document.querySelector(".result-row");
+          if (r) r.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 50);
+      }
+
+      function goBackToExams() {
+        state.view = "exams";
+        state.exam = null;
+        render();
+        window.scrollTo(0, 0);
+      }
+
+      /* ================= FINISH ================= */
+      function renderFinish() {
+        const exam = state.exam;
+        const p = getExamProgress(exam);
+        const pct = p.total ? Math.round((p.correct / p.total) * 100) : 0;
+        const elapsed = state.startTime
+          ? Math.round((Date.now() - state.startTime) / 1000)
+          : 0;
+        const mins = Math.floor(elapsed / 60);
+        const secs = elapsed % 60;
+
+        let emoji = "🎉",
+          title = "Great job!",
+          sub = "You finished the exam.";
+        if (pct === 100) {
+          emoji = "🏆";
+          title = "Perfect score!";
+          sub = "You aced every question.";
+        } else if (pct >= 80) {
+          emoji = "🌟";
+          title = "Excellent!";
+          sub = "You're well prepared.";
+        } else if (pct >= 60) {
+          emoji = "👍";
+          title = "Good work!";
+          sub = "Keep practicing to improve.";
+        } else if (pct >= 40) {
+          emoji = "📖";
+          title = "Keep going!";
+          sub = "Review the explanations and try again.";
+        } else {
+          emoji = "💪";
+          title = "Don't give up!";
+          sub = "Practice makes perfect.";
+        }
+
+        app.innerHTML = `
+          <header class="topbar">
+            <div class="logo-wrap">
+              <div class="logo-badge">📘</div>
+              <div>
+                <div class="logo-text">Results</div>
+                <div class="logo-sub">${escapeHtml(exam.title)}</div>
+              </div>
+            </div>
+            <div class="avatar">AL</div>
+          </header>
+
+          <div class="finish-card">
+            <span class="finish-emoji">${emoji}</span>
+            <div class="finish-title">${title}</div>
+            <div class="finish-sub">${sub}</div>
+            <div class="finish-score">${pct}%</div>
+            <div class="finish-score-label">${p.correct} of ${p.total} correct · ${mins}m ${secs}s</div>
+            <div class="finish-btns">
+              <button class="nav-btn" id="reviewBtn" style="flex:0;padding:14px 22px;">Review</button>
+              <button class="nav-btn" id="backToExamsBtn" style="flex:0;padding:14px 22px;">Back</button>
+              <button class="nav-btn primary" id="retryBtn" style="flex:0;padding:14px 22px;">Retry</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("reviewBtn").addEventListener("click", () => {
+          state.qIndex = 0;
+          state.showExplanation = false;
+          state.showWhyNot = false;
+          state.view = "quiz";
+          render();
+          window.scrollTo(0, 0);
+        });
+        document
+          .getElementById("backToExamsBtn")
+          .addEventListener("click", () => {
+            state.view = "exams";
+            state.exam = null;
+            render();
+            window.scrollTo(0, 0);
+          });
+        document.getElementById("retryBtn").addEventListener("click", () => {
+          if (!confirm("Clear your answers for this exam and start over?"))
+            return;
+          delete state.progress[exam.id];
+          saveProgress();
+          state.qIndex = 0;
+          state.showExplanation = false;
+          state.showWhyNot = false;
+          state.streak = 0;
+          state.startTime = Date.now();
+          state.view = "quiz";
+          render();
+          window.scrollTo(0, 0);
+        });
+      }
+
+      /* =====================================================================
+                       KEYBOARD SHORTCUTS
+                       ===================================================================== */
+      document.addEventListener("keydown", (e) => {
+        if (state.view === "quiz") {
+          if (
+            ["1", "2", "3", "4", "5", "a", "b", "c", "d", "e"].includes(
+              e.key.toLowerCase(),
+            )
+          ) {
+            const map = {
+              1: "A",
+              2: "B",
+              3: "C",
+              4: "D",
+              5: "E",
+              a: "A",
+              b: "B",
+              c: "C",
+              d: "D",
+              e: "E",
+            };
+            const letter = map[e.key.toLowerCase()];
+            const opt = document.querySelector(
+              `.option[data-letter="${letter}"]:not(.locked)`,
+            );
+            if (opt) opt.click();
+          } else if (e.key === "ArrowRight") {
+            const n = document.getElementById("nextBtn");
+            if (n) n.click();
+          } else if (e.key === "ArrowLeft") {
+            const p = document.getElementById("prevBtn");
+            if (p && !p.disabled) p.click();
+          } else if (e.key === "Escape") {
+            goBackToExams();
+          }
+        }
+      });
+
+      /* =====================================================================
+                       THEME TOGGLE
+                       ===================================================================== */
+      const THEME_KEY = "alifo_theme_v1";
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch {}
+        updateThemeIcon(theme);
+      }
+
+      function updateThemeIcon(theme) {
+        const icon = document.getElementById("themeIcon");
+        if (!icon) return;
+        if (theme === "light") {
+          icon.innerHTML = `
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          `;
+        } else {
+          icon.innerHTML = `
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          `;
+        }
+      }
+
+      function initTheme() {
+        let saved = "dark";
+        try {
+          saved = localStorage.getItem(THEME_KEY) || "dark";
+        } catch {}
+        applyTheme(saved);
+      }
+
+      function bindThemeToggle() {
+        const btn = document.getElementById("themeToggle");
+        if (!btn) return;
+        btn.addEventListener("click", () => {
+          const current =
+            document.documentElement.getAttribute("data-theme") || "dark";
+          applyTheme(current === "dark" ? "light" : "dark");
+        });
+      }
+
+      /* =====================================================================
+                       BOOT
+                       ===================================================================== */
+      initTheme();
+      render();
+      bindThemeToggle();
+    </script>
+  </body>
+</html>

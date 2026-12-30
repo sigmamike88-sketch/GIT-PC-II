@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Special Notes — GIT</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ea580c'/><text x='50' y='64' font-family='Arial,sans-serif' font-size='44' font-weight='800' fill='white' text-anchor='middle'>GI</text></svg>"
+    />
+    <style>
+      :root {
+        --bg: #120e0b;
+        --bg-2: #19130f;
+        --bg-3: #221a14;
+        --card: #1c1511;
+        --card-hover: #261d17;
+        --border: #2e241c;
+        --border-2: #3e3026;
+        --text: #f5efe9;
+        --text-dim: #a8998c;
+        --text-faint: #78695c;
+        --accent: #f59e0b;
+        --accent-2: #ef4444;
+        --radius: 16px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        padding-bottom: 40px;
+        overscroll-behavior-y: none;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        background: none;
+        color: inherit;
+        font-size: inherit;
+      }
+
+      #app {
+        max-width: 680px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+      }
+
+                 /* ========== TOP BAR ========== */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 18px 10px;
+        position: fixed;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 680px; /* This keeps it in the middle */
+        z-index: 1000;
+        background: linear-gradient(180deg, var(--bg) 75%, transparent);
+        backdrop-filter: blur(10px);
+      }
+      .logo-wrap {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .icon-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--bg-3);
+        border: 1px solid var(--border);
+        display: grid;
+        place-items: center;
+        transition: all 0.2s;
+        margin-right: 4px;
+        text-decoration: none;
+        color: var(--text);
+      }
+      .icon-btn:hover {
+        background: var(--card-hover);
+        border-color: var(--border-2);
+      }
+      .logo-badge {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+      }
+      .logo-text {
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+      }
+      .logo-sub {
+        font-size: 11px;
+        color: var(--text-dim);
+        font-weight: 500;
+      }
+      .avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--bg-3);
+        border: 1px solid var(--border-2);
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-dim);
+      }
+
+      /* ========== HERO ========== */
+      .hero {
+        margin: 10px 18px 20px;
+        padding: 22px 20px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.12));
+        border: 1px solid var(--border);
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(239, 68, 68, 0.25),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .hero-title {
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 6px;
+        letter-spacing: -0.3px;
+      }
+      .hero-sub {
+        font-size: 13px;
+        color: var(--text-dim);
+        line-height: 1.55;
+      }
+
+      /* ========== SECTION TITLE ========== */
+      .section-title {
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--text-faint);
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        padding: 0 18px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 10px;
+      }
+
+      /* ========== LIST & CARDS ========== */
+      .list {
+        padding: 0 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .course-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        text-align: left;
+        width: 100%;
+        transition:
+          transform 0.15s,
+          border-color 0.2s,
+          background 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+      .course-card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: var(--course-color, var(--accent));
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .course-card:hover::before {
+        opacity: 1;
+      }
+      .course-card:hover {
+        background: var(--card-hover);
+        border-color: var(--border-2);
+      }
+      .course-card:active {
+        transform: scale(0.985);
+      }
+
+      .course-thumb {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        font-size: 24px;
+      }
+      .course-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .course-title {
+        font-size: 16px;
+        font-weight: 800;
+        margin-bottom: 4px;
+        letter-spacing: -0.2px;
+      }
+      .course-meta {
+        font-size: 12px;
+        color: var(--text-dim);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .course-arrow {
+        color: var(--text-faint);
+        flex-shrink: 0;
+        transition: transform 0.25s;
+      }
+
+      /* ========== EXPANDABLE (ANATOMY) ========== */
+      .expand-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .expand-toggle .course-arrow.chevron {
+        transform: rotate(0deg);
+      }
+      .expand-group.open .expand-toggle .course-arrow.chevron {
+        transform: rotate(90deg);
+      }
+      .expand-group.open .expand-toggle {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        border-bottom-color: transparent;
+        background: var(--card-hover);
+      }
+      .sub-list {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-top: none;
+        border-bottom-left-radius: var(--radius);
+        border-bottom-right-radius: var(--radius);
+        overflow: hidden;
+      }
+      .expand-group.open .sub-list {
+        display: flex;
+      }
+      .sub-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px 14px 22px;
+        text-align: left;
+        width: 100%;
+        border-top: 1px solid var(--border);
+        transition: background 0.2s;
+        position: relative;
+      }
+      .sub-card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: var(--course-color, var(--accent));
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .sub-card:hover {
+        background: var(--card-hover);
+      }
+      .sub-card:hover::before {
+        opacity: 1;
+      }
+      .sub-thumb {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        font-size: 18px;
+      }
+      .sub-title {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -0.1px;
+      }
+      .sub-meta {
+        font-size: 11px;
+        color: var(--text-dim);
+        margin-top: 1px;
+      }
+      .sub-arrow {
+        color: var(--text-faint);
+        flex-shrink: 0;
+      }
+      /* ========== BOOKMARKS / PINS ========== */
+      .pin-btn {
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        font-size: 14px;
+        margin-left: 10px;
+        transition:
+          transform 0.2s,
+          color 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px;
+        border-radius: 4px;
+      }
+      .pin-btn:hover {
+        color: white;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .pin-btn.pinned {
+        color: #f59e0b; /* Yellowish Gold */
+        transform: scale(1.15);
+      }
+      .pinned-nav-box {
+        margin: 0 0 20px;
+        background: rgba(245, 158, 11, 0.1);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+        border-radius: 12px;
+        padding: 12px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .pinned-nav-title {
+        font-size: 12px;
+        font-weight: 800;
+        color: #f59e0b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+      }
+      .pinned-link {
+        color: #f5efe9;
+        text-decoration: none;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 0;
+      }
+      .pinned-link:hover {
+        text-decoration: underline;
+        color: #fff;
+      }
+            /* Fixes the jumpy scrolling so headers don't hide under the topbar */
+      [id] {
+        scroll-margin-top: 85px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app" style="max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; padding-top: 80px;">
+      <header class="topbar">
+        <div class="logo-wrap">
+          <a href="index.html" class="icon-btn" title="Back to Home">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+          </a>
+          <div class="logo-badge" style="background: linear-gradient(135deg, #f97316, #f59e0b);">📝</div>
+          <div>
+            <div class="logo-text">Special Notes</div>
+            <div class="logo-sub">High-yield summaries & mnemonics</div>
+          </div>
+        </div>
+        <div class="avatar">GIT</div>
+      </header>
+
+      <div class="hero">
+        <div class="hero-title">Welcome to Special Notes 🚀</div>
+        <div class="hero-sub">
+          Your curated collection of high-yield facts, mnemonics, and quick
+          revision materials for the Gastrointestinal System (GIT) module.
+        </div>
+      </div>
+
+      <div class="section-title">
+        Subjects
+        <span>Tap to explore</span>
+      </div>
+
+      <div class="list">
+        <!-- ===== 1. ANATOMY (expandable) ===== -->
+        <div class="expand-group" id="anatomyGroup">
+          <button
+            class="course-card expand-toggle"
+            onclick="toggleGroup('anatomyGroup')"
+            style="--course-color: #f97316"
+          >
+            <div
+              class="course-thumb"
+              style="background: rgba(249, 115, 22, 0.14); border: 1px solid rgba(249, 115, 22, 0.32);"
+            >
+              🫀
+            </div>
+            <div class="course-body">
+              <div class="course-title">Anatomy</div>
+              <div class="course-meta">Gross · Histo · Embryo</div>
+            </div>
+            <svg class="course-arrow chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+
+          <div class="sub-list">
+            <button
+              class="sub-card"
+              onclick="showNote('noteAnatomy')"
+              style="--course-color: #f97316"
+            >
+              <div class="sub-thumb" style="background: rgba(249, 115, 22, 0.14); border: 1px solid rgba(249, 115, 22, 0.32);">🫀</div>
+              <div class="course-body">
+                <div class="sub-title">Gross Anatomy</div>
+                <div class="sub-meta">Organs, vessels, innervation & peritoneum</div>
+              </div>
+              <svg class="sub-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+
+            <button
+              class="sub-card"
+              onclick="showNote('noteHisto')"
+              style="--course-color: #f59e0b"
+            >
+              <div class="sub-thumb" style="background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.32);">🔬</div>
+              <div class="course-body">
+                <div class="sub-title">Histology</div>
+                <div class="sub-meta">GI wall layers, glands & microscopic structure</div>
+              </div>
+              <svg class="sub-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+
+            <button
+              class="sub-card"
+              onclick="showNote('noteEmbryo')"
+              style="--course-color: #fb923c"
+            >
+              <div class="sub-thumb" style="background: rgba(251, 146, 60, 0.14); border: 1px solid rgba(251, 146, 60, 0.32);">🧬</div>
+              <div class="course-body">
+                <div class="sub-title">Embryology</div>
+                <div class="sub-meta">Foregut, midgut, hindgut & congenital defects</div>
+              </div>
+              <svg class="sub-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ===== 2. PHYSIOLOGY ===== -->
+        <button class="course-card" onclick="showNote('notePhysio')" style="--course-color: #fb923c">
+          <div class="course-thumb" style="background: rgba(251, 146, 60, 0.14); border: 1px solid rgba(251, 146, 60, 0.32);">⚡</div>
+          <div class="course-body">
+            <div class="course-title">Physiology</div>
+            <div class="course-meta">Motility, secretions, digestion & absorption</div>
+          </div>
+          <svg class="course-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+
+        <!-- ===== 3. PATHOLOGY ===== -->
+        <button class="course-card" onclick="showNote('notePatho')" style="--course-color: #e11d48">
+          <div class="course-thumb" style="background: rgba(225, 29, 72, 0.13); border: 1px solid rgba(225, 29, 72, 0.32);">🔬</div>
+          <div class="course-body">
+            <div class="course-title">Pathology</div>
+            <div class="course-meta">Disease mechanisms & findings</div>
+          </div>
+          <svg class="course-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+
+        <!-- ===== 4. PHARMACOLOGY ===== -->
+        <button class="course-card" onclick="showNote('notePharm')" style="--course-color: #10b981">
+          <div class="course-thumb" style="background: rgba(16, 185, 129, 0.13); border: 1px solid rgba(16, 185, 129, 0.32);">💊</div>
+          <div class="course-body">
+            <div class="course-title">Pharmacology</div>
+            <div class="course-meta">Drugs, mechanisms & uses</div>
+          </div>
+          <svg class="course-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+
+        <!-- ===== 5. BIOCHEMISTRY ===== -->
+        <button class="course-card" onclick="showNote('noteBiochem')" style="--course-color: #f59e0b">
+          <div class="course-thumb" style="background: rgba(245, 158, 11, 0.13); border: 1px solid rgba(245, 158, 11, 0.32);">🧬</div>
+          <div class="course-body">
+            <div class="course-title">Biochemistry</div>
+            <div class="course-meta">Metabolism & molecular basics</div>
+          </div>
+          <svg class="course-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+
+        <!-- ===== 6. MICROBIOLOGY ===== -->
+        <button class="course-card" onclick="showNote('noteMicro')" style="--course-color: #84cc16">
+          <div class="course-thumb" style="background: rgba(132, 204, 22, 0.12); border: 1px solid rgba(132, 204, 22, 0.30);">🦠</div>
+          <div class="course-body">
+            <div class="course-title">Microbiology</div>
+            <div class="course-meta">Bacteria, viruses & immunity</div>
+          </div>
+          <svg class="course-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+
+        <!-- ===== 7. PARASITOLOGY ===== -->
+        <button class="course-card" onclick="showNote('notePara')" style="--course-color: #ca8a04">
+          <div class="course-thumb" style="background: rgba(202, 138, 4, 0.14); border: 1px solid rgba(202, 138, 4, 0.35);"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" opacity="0.25" fill="#fbbf24" stroke="none"/><path d="M8.5 16.5c-1.5-1.5-1-4 1-5s4-0.5 5-2.5 0-4-2-4.5"/><path d="M12.5 4.5c1.5 0 2.5 1.2 2 2.5"/><circle cx="11.5" cy="6.2" r="0.8" fill="#fbbf24" stroke="none"/><path d="M14.5 19c1.8-0.8 2.5-2.8 1.5-4.5-0.9-1.5-2.8-1.5-3.8-0.2"/><path d="M6.5 11.5c-0.8 1-1 2.5-0.2 3.8"/></svg></div>
+          <div class="course-body">
+            <div class="course-title">Parasitology</div>
+            <div class="course-meta">Protozoa, helminths & life cycles</div>
+          </div>
+          <svg class="course-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="noteAnatomy" style="display: none; padding: 0 18px; margin-bottom: 40px">
+        <div style="max-width: 600px; margin: 0 auto">
+          <div style="background: linear-gradient(135deg, #ea580c, #f97316); color: #ffffff; padding: 14px 16px; border-radius: 12px; font-weight: 800; font-size: 15px; margin-bottom: 14px;">
+            <span>1. GIT Gross Anatomy — High-Yield Overview (Placeholder)</span>
+          </div>
+          <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; color: var(--text-dim); font-size: 14px; line-height: 1.65;">
+            <p style="margin-bottom: 10px; color: var(--text);"><strong>Organs, vessels, innervation & peritoneum</strong></p>
+            <p>Replace this placeholder with your high-yield GIT Gross Anatomy summaries, blood supply tables, and mnemonics.</p>
+            <p style="margin-top: 10px; font-size: 12px; color: var(--text-faint);">Add images inside <code>Special Notes Images/</code> and reference them with relative paths (e.g., <code>Special Notes Images/git-example.png</code>).</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="noteHisto" style="display: none; padding: 0 18px; margin-bottom: 40px">
+        <div style="max-width: 600px; margin: 0 auto">
+          <div style="background: linear-gradient(135deg, #d97706, #f59e0b); color: #ffffff; padding: 14px 16px; border-radius: 12px; font-weight: 800; font-size: 15px; margin-bottom: 14px;">
+            <span>1. GIT Histology — High-Yield Overview (Placeholder)</span>
+          </div>
+          <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; color: var(--text-dim); font-size: 14px; line-height: 1.65;">
+            <p style="margin-bottom: 10px; color: var(--text);"><strong>GI wall layers, glands & microscopic structure</strong></p>
+            <p>Replace this placeholder with your high-yield GIT Histology notes (mucosa, submucosa, muscularis, serosa/adventitia).</p>
+            <p style="margin-top: 10px; font-size: 12px; color: var(--text-faint);">Add images inside <code>Special Notes Images/</code> and reference them with relative paths (e.g., <code>Special Notes Images/git-example.png</code>).</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="noteEmbryo" style="display: none; padding: 0 18px; margin-bottom: 40px">
+        <div style="max-width: 600px; margin: 0 auto">
+          <div style="background: linear-gradient(135deg, #c2410c, #fb923c); color: #ffffff; padding: 14px 16px; border-radius: 12px; font-weight: 800; font-size: 15px; margin-bottom: 14px;">
+            <span>1. GIT Embryology — High-Yield Overview (Placeholder)</span>
+          </div>
+          <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; color: var(--text-dim); font-size: 14px; line-height: 1.65;">
+            <p style="margin-bottom: 10px; color: var(--text);"><strong>Foregut, midgut, hindgut & congenital defects</strong></p>
+            <p>Replace this placeholder with your high-yield GIT Embryology notes, gut rotation steps, and clinical correlations.</p>
+            <p style="margin-top: 10px; font-size: 12px; color: var(--text-faint);">Add images inside <code>Special Notes Images/</code> and reference them with relative paths (e.g., <code>Special Notes Images/git-example.png</code>).</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="notePhysio" style="display: none; padding: 0 18px; margin-bottom: 40px">
+        <div style="max-width: 600px; margin: 0 auto">
+          <div style="background: linear-gradient(135deg, #ea580c, #f59e0b); color: #ffffff; padding: 14px 16px; border-radius: 12px; font-weight: 800; font-size: 15px; margin-bottom: 14px;">
+            <span>1. GIT Physiology — High-Yield Overview (Placeholder)</span>
+          </div>
+          <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; color: var(--text-dim); font-size: 14px; line-height: 1.65;">
+            <p style="margin-bottom: 10px; color: var(--text);"><strong>Motility, secretions, digestion & absorption</strong></p>
+            <p>Replace this placeholder with your high-yield GIT Physiology notes (GI hormones, gastric/pancreatic secretions, bile).</p>
+            <p style="margin-top: 10px; font-size: 12px; color: var(--text-faint);">Add images inside <code>Special Notes Images/</code> and reference them with relative paths (e.g., <code>Special Notes Images/git-example.png</code>).</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="notePatho" style="display: none; padding: 0 18px; margin-bottom: 40px">
+        <div style="max-width: 600px; margin: 0 auto">
+          <div style="background: linear-gradient(135deg, #be123c, #f97316); color: #ffffff; padding: 14px 16px; border-radius: 12px; font-weight: 800; font-size: 15px; margin-bottom: 14px;">
+            <span>1. GIT Pathology — High-Yield Overview (Placeholder)</span>
+          </div>
+          <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; color: var(--text-dim); font-size: 14px; line-height: 1.65;">
+            <p style="margin-bottom: 10px; color: var(--text);"><strong>Disease mechanisms & findings</strong></p>
+            <p>Replace this placeholder with your high-yield GIT Pathology notes (esophagus, stomach, bowel, liver, gallbladder, pancreas).</p>
+            <p style="margin-top: 10px; font-size: 12px; color: var(--text-faint);">Add images inside <code>Special Notes Images/</code> and reference them with relative paths (e.g., <code>Special Notes Images/git-example.png</code>).</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="notePharm" style="display: none; padding: 0 18px; margin-bottom: 40px">
+        <div style="max-width: 600px; margin: 0 auto">
+          <div style="background: linear-gradient(135deg, #047857, #10b981); color: #ffffff; padding: 14px 16px; border-radius: 12px; font-weight: 800; font-size: 15px; margin-bottom: 14px;">
+            <span>1. GIT Pharmacology — High-Yield Overview (Placeholder)</span>
+          </div>
+          <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; color: var(--text-dim); font-size: 14px; line-height: 1.65;">
+            <p style="margin-bottom: 10px; color: var(--text);"><strong>Drugs, mechanisms & uses</strong></p>
+            <p>Replace this placeholder with your high-yield GIT Pharmacology notes (acid suppression, antiemetics, laxatives, antidiarrheals).</p>
+            <p style="margin-top: 10px; font-size: 12px; color: var(--text-faint);">Add images inside <code>Special Notes Images/</code> and reference them with relative paths (e.g., <code>Special Notes Images/git-example.png</code>).</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="noteBiochem" style="display: none; padding: 0 18px; margin-bottom: 40px">
+        <div style="max-width: 600px; margin: 0 auto">
+          <div style="background: linear-gradient(135deg, #b45309, #f59e0b); color: #ffffff; padding: 14px 16px; border-radius: 12px; font-weight: 800; font-size: 15px; margin-bottom: 14px;">
+            <span>1. GIT Biochemistry — High-Yield Overview (Placeholder)</span>
+          </div>
+          <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; color: var(--text-dim); font-size: 14px; line-height: 1.65;">
+            <p style="margin-bottom: 10px; color: var(--text);"><strong>Metabolism & molecular basics</strong></p>
+            <p>Replace this placeholder with your high-yield GIT Biochemistry notes (liver metabolism, bilirubin, digestion enzymes).</p>
+            <p style="margin-top: 10px; font-size: 12px; color: var(--text-faint);">Add images inside <code>Special Notes Images/</code> and reference them with relative paths (e.g., <code>Special Notes Images/git-example.png</code>).</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="noteMicro" style="display: none; padding: 0 18px; margin-bottom: 40px">
+        <div style="max-width: 600px; margin: 0 auto">
+          <div style="background: linear-gradient(135deg, #4d7c0f, #84cc16); color: #ffffff; padding: 14px 16px; border-radius: 12px; font-weight: 800; font-size: 15px; margin-bottom: 14px;">
+            <span>1. GIT Microbiology — High-Yield Overview (Placeholder)</span>
+          </div>
+          <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; color: var(--text-dim); font-size: 14px; line-height: 1.65;">
+            <p style="margin-bottom: 10px; color: var(--text);"><strong>Bacteria, viruses & immunity</strong></p>
+            <p>Replace this placeholder with your high-yield GIT Microbiology notes (enteric pathogens, hepatitis viruses, H. pylori).</p>
+            <p style="margin-top: 10px; font-size: 12px; color: var(--text-faint);">Add images inside <code>Special Notes Images/</code> and reference them with relative paths (e.g., <code>Special Notes Images/git-example.png</code>).</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="notePara" style="display: none; padding: 0 18px; margin-bottom: 40px">
+        <div style="max-width: 600px; margin: 0 auto">
+          <div style="background: linear-gradient(135deg, #a16207, #f59e0b); color: #ffffff; padding: 14px 16px; border-radius: 12px; font-weight: 800; font-size: 15px; margin-bottom: 14px;">
+            <span>1. GIT Parasitology — High-Yield Overview (Placeholder)</span>
+          </div>
+          <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; color: var(--text-dim); font-size: 14px; line-height: 1.65;">
+            <p style="margin-bottom: 10px; color: var(--text);"><strong>Protozoa, helminths & life cycles</strong></p>
+            <p>Replace this placeholder with your high-yield GIT Parasitology notes (intestinal protozoa, nematodes, cestodes, trematodes).</p>
+            <p style="margin-top: 10px; font-size: 12px; color: var(--text-faint);">Add images inside <code>Special Notes Images/</code> and reference them with relative paths (e.g., <code>Special Notes Images/git-example.png</code>).</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        setupPins();
+      });
+
+      function setupPins() {
+        const sections = [
+          { id: "noteAnatomy", storageKey: "git_pinned_anatomy" },
+          { id: "noteHisto", storageKey: "git_pinned_histo" },
+          { id: "noteEmbryo", storageKey: "git_pinned_embryo" },
+          { id: "notePhysio", storageKey: "git_pinned_physio" },
+          { id: "notePatho", storageKey: "git_pinned_patho" },
+          { id: "notePharm", storageKey: "git_pinned_pharm" },
+          { id: "noteBiochem", storageKey: "git_pinned_biochem" },
+          { id: "noteMicro", storageKey: "git_pinned_micro" },
+          { id: "notePara", storageKey: "git_pinned_para" },
+        ];
+
+        sections.forEach(({ id: noteId, storageKey }) => {
+          const noteEl = document.getElementById(noteId);
+          if (!noteEl) return;
+
+          let pinnedBox = noteEl.querySelector(".pinned-nav-box");
+          if (!pinnedBox) {
+            pinnedBox = document.createElement("div");
+            pinnedBox.className = "pinned-nav-box";
+            pinnedBox.style.display = "none";
+
+            const innerColumn = noteEl.querySelector('div[style*="max-width: 600px"]');
+            const firstBlock = innerColumn?.querySelector(":scope > div");
+            if (innerColumn && firstBlock) {
+              innerColumn.insertBefore(pinnedBox, firstBlock);
+            } else {
+              noteEl.prepend(pinnedBox);
+            }
+          }
+
+          const headers = noteEl.querySelectorAll('div[style*="background: #c2410c"], div[style*="background: linear-gradient"]');
+          let pinnedSections = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+          headers.forEach((header, index) => {
+            if (header.querySelector(".pin-btn")) return;
+
+            if (!header.id) {
+              header.id = noteId + "-section-" + index;
+            }
+
+            const pinBtn = document.createElement("button");
+            pinBtn.className = "pin-btn";
+            pinBtn.innerHTML = "📌";
+            if (pinnedSections.includes(header.id)) {
+              pinBtn.classList.add("pinned");
+            }
+
+            pinBtn.onclick = (e) => {
+              e.stopPropagation();
+              pinBtn.classList.toggle("pinned");
+              if (pinBtn.classList.contains("pinned")) {
+                if (!pinnedSections.includes(header.id)) {
+                  pinnedSections.push(header.id);
+                }
+              } else {
+                pinnedSections = pinnedSections.filter((sid) => sid !== header.id);
+              }
+              localStorage.setItem(storageKey, JSON.stringify(pinnedSections));
+              updatePinnedUI();
+            };
+
+            header.style.display = "flex";
+            header.style.justifyContent = "space-between";
+            header.style.alignItems = "center";
+
+            header.appendChild(pinBtn);
+          });
+
+          function updatePinnedUI() {
+            pinnedBox.innerHTML = "";
+            pinnedSections = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+            if (pinnedSections.length === 0) {
+              pinnedBox.style.display = "none";
+              return;
+            }
+
+            pinnedBox.style.display = "flex";
+
+            const title = document.createElement("div");
+            title.className = "pinned-nav-title";
+            title.innerHTML = "📌 Pinned Sections";
+            pinnedBox.appendChild(title);
+
+            pinnedSections.forEach((sid) => {
+              const el = document.getElementById(sid);
+              if (!el) return;
+              const span = el.querySelector("span");
+              const text = (span ? span.innerText : el.innerText)
+                .replace("↗", "")
+                .trim();
+
+              const link = document.createElement("a");
+              link.href = "#" + sid;
+              link.className = "pinned-link";
+              link.innerHTML = `<span style="color:#f59e0b;">📌</span> ${text}`;
+              link.onclick = (e) => {
+                e.preventDefault();
+                el.scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
+              };
+              pinnedBox.appendChild(link);
+            });
+          }
+
+          updatePinnedUI();
+        });
+      }
+
+      function showNote(id) {
+        document.querySelector(".list").style.display = "none";
+        document.querySelector(".hero").style.display = "none";
+        document.querySelector(".section-title").style.display = "none";
+
+        document.getElementById(id).style.display = "block";
+
+        const backBtn = document.querySelector(".topbar .icon-btn");
+        if (!window.originalTitle) {
+          window.originalTitle = document.querySelector(".logo-text").innerText;
+          window.originalSubtitle = document.querySelector(".logo-sub").innerText;
+        }
+
+        backBtn.onclick = function (e) {
+          e.preventDefault();
+          document.querySelector(".list").style.display = "flex";
+          document.querySelector(".hero").style.display = "block";
+          document.querySelector(".section-title").style.display = "flex";
+          document.getElementById(id).style.display = "none";
+
+          document.querySelector(".logo-text").innerText = window.originalTitle;
+          document.querySelector(".logo-sub").innerText = window.originalSubtitle;
+
+          backBtn.onclick = null;
+          backBtn.href = "index.html";
+        };
+
+        const titles = {
+          noteAnatomy: ["Gross Anatomy", "Organs, vessels, innervation & peritoneum"],
+          noteHisto: ["Histology", "GI wall layers, glands & microscopic structure"],
+          noteEmbryo: ["Embryology", "Foregut, midgut, hindgut & congenital defects"],
+          notePhysio: ["Physiology", "Motility, secretions, digestion & absorption"],
+          notePatho: ["Pathology", "Disease mechanisms & findings"],
+          notePharm: ["Pharmacology", "Drugs, mechanisms & uses"],
+          noteBiochem: ["Biochemistry", "Metabolism & molecular basics"],
+          noteMicro: ["Microbiology", "Bacteria, viruses & immunity"],
+          notePara: ["Parasitology", "Protozoa, helminths & life cycles"],
+        };
+
+        if (titles[id]) {
+          document.querySelector(".logo-text").innerText = titles[id][0];
+          document.querySelector(".logo-sub").innerText = titles[id][1];
+        }
+
+        setupPins();
+        window.scrollTo(0, 0);
+      }
+
+      function toggleGroup(id) {
+        const group = document.getElementById(id);
+        if (group) group.classList.toggle("open");
+      }
+    </script>
+  </body>
+</html>
