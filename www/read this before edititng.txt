@@ -1,0 +1,4 @@
+1. Put your updated files inside www\ in C:\Mike\GitHub\GIT-PC-II.
+2. Run npx cap sync android in CMD.
+3. Commit and push in GitHub Desktop (GitHub Actions automatically builds a fresh APK).
+4. Download the new GIT-PC-II-offline-apk from Actions -> Artifacts, unzip it, and tap app-debug.apk on your phone to update.

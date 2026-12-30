@@ -453,6 +453,44 @@
         font-size: 11px;
         font-weight: 800;
         color: var(--text-dim);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: all 0.15s ease;
+        z-index: 2;
+      }
+      .slide-num-pill:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.28);
+        color: var(--text);
+      }
+      .slide-num-pill.pinned {
+        background: rgba(245, 158, 11, 0.18);
+        border-color: rgba(245, 158, 11, 0.55);
+        color: #fbbf24;
+      }
+      .pin-jump-btn {
+        background: rgba(245, 158, 11, 0.14);
+        border: 1px solid rgba(245, 158, 11, 0.45);
+        color: #fbbf24;
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-right: 8px;
+        transition: all 0.15s ease;
+      }
+      .pin-jump-btn:hover {
+        background: rgba(245, 158, 11, 0.24);
+      }
+      .jump-item.pinned {
+        border-color: rgba(245, 158, 11, 0.5);
+        background: rgba(245, 158, 11, 0.08);
       }
       .slide-kicker {
         font-size: clamp(10px, 1.15vw, 12px);
@@ -25062,7 +25100,10 @@
       function renderSlideInner(slide, num, total, deckTitle) {
         if (slide.layout === "title") {
           return `
-                      <div class="slide-num-pill">${num} / ${total}</div>
+                      <button type="button" class="slide-num-pill" data-pin="${num}" title="Pin / unpin this slide">
+  <span class="pin-icon" aria-hidden="true"></span>
+  <span>${num} / ${total}</span>
+</button>
                       <div class="slide-kicker">${escapeHtml(slide.kicker || "")}</div>
                       <h1 class="slide-title">${escapeHtml(slide.title || "")}</h1>
                       <p class="slide-subtitle">${slide.subtitle || ""}</p>
@@ -25182,7 +25223,10 @@
         }
 
         return `
-                    <div class="slide-num-pill">${num} / ${total}</div>
+                    <button type="button" class="slide-num-pill" data-pin="${num}" title="Pin / unpin this slide">
+  <span class="pin-icon" aria-hidden="true"></span>
+  <span>${num} / ${total}</span>
+</button>
                     <div>
                       ${slide.kicker ? `<div class="slide-kicker">${escapeHtml(slide.kicker)}</div>` : ""}
                       <h2 class="slide-title">${escapeHtml(slide.title || "")}</h2>
@@ -25212,20 +25256,68 @@
           });
         }
       }
+      function getDeckPin(deckKey) {
+        try {
+          const val = parseInt(localStorage.getItem("ppt_pin_" + deckKey), 10);
+          return Number.isFinite(val) && val > 0 ? val : null;
+        } catch {
+          return null;
+        }
+      }
 
+      function setDeckPin(deckKey, slideNum) {
+        try {
+          if (slideNum)
+            localStorage.setItem("ppt_pin_" + deckKey, String(slideNum));
+          else localStorage.removeItem("ppt_pin_" + deckKey);
+        } catch {}
+      }
+
+      function updatePinUI(deckKey, total) {
+        const pinned = getDeckPin(deckKey);
+        app.querySelectorAll(".slide-num-pill").forEach((btn) => {
+          const n = parseInt(btn.dataset.pin, 10);
+          const isPinned = pinned === n;
+          btn.classList.toggle("pinned", isPinned);
+          const icon = btn.querySelector(".pin-icon");
+          if (icon) icon.textContent = isPinned ? "📌" : "";
+        });
+
+        const drawer = document.getElementById("slideDrawer");
+        if (drawer) {
+          drawer.querySelectorAll(".jump-item").forEach((el) => {
+            el.classList.toggle(
+              "pinned",
+              parseInt(el.dataset.jump, 10) === pinned,
+            );
+          });
+        }
+
+        const pinBtn = document.getElementById("jumpPinBtn");
+        if (pinBtn) {
+          if (pinned && pinned <= total) {
+            pinBtn.style.display = "inline-flex";
+            pinBtn.innerHTML = `<span>📌</span><span>Slide ${pinned}</span>`;
+          } else {
+            pinBtn.style.display = "none";
+          }
+        }
+      }
       function renderViewer() {
         const subj = PPT_DATA[state.subjectIdx];
         const st = subj.subtopics ? subj.subtopics[state.subtopicIdx] : null;
         const teacher = getCurrentTeachers(subj)[state.teacherIdx];
         const deck = teacher.decks[state.deckIdx];
         const total = deck.slides.length;
+        const deckKey = deck.id || deck.title;
 
         topTitle.textContent = deck.title;
         topSub.textContent = `${st ? st.name : subj.subject} · ${teacher.name}`;
 
         // Compact floating picker anchored directly under the Slides button
         topActions.innerHTML = `
-                    <div class="slide-menu-wrap">
+        <button type="button" class="pin-jump-btn" id="jumpPinBtn" style="display:none;" title="Jump to pinned slide"></button>            
+        <div class="slide-menu-wrap">
                       <button class="slide-menu-btn" id="slideMenuBtn" aria-expanded="false">
                         <span>📑</span>
                         <span id="slideMenuLabel">Slides · ${state.activeSlide}/${total}</span>
@@ -25324,6 +25416,30 @@
             openLightbox(img.dataset.zoomSrc, img.dataset.zoomCap);
           });
         });
+        updatePinUI(deckKey, total);
+
+        app.querySelectorAll("[data-pin]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const num = parseInt(btn.dataset.pin, 10);
+            const current = getDeckPin(deckKey);
+            setDeckPin(deckKey, current === num ? null : num);
+            updatePinUI(deckKey, total);
+          });
+        });
+
+        const jumpPinBtn = document.getElementById("jumpPinBtn");
+        if (jumpPinBtn) {
+          jumpPinBtn.addEventListener("click", () => {
+            const pinned = getDeckPin(deckKey);
+            if (!pinned) return;
+            const target = document.getElementById(`slide-${pinned}`);
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+              updateActiveSlideUI(pinned, total);
+            }
+          });
+        }
       }
 
       function render() {
