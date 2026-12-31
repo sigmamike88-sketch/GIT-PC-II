@@ -1226,77 +1226,6 @@
         color: var(--text-faint);
         padding: 14px 8px;
       }
-      .video-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        overflow: hidden;
-        padding: 12px;
-      }
-      .video-card-title {
-        font-size: 15px;
-        font-weight: 700;
-        color: var(--text);
-        margin-bottom: 4px;
-      }
-      .video-card-meta {
-        font-size: 12px;
-        color: var(--text-faint);
-        margin-bottom: 10px;
-      }
-      .video-player {
-        width: 100%;
-        border-radius: 10px;
-        background: #000;
-        max-height: 420px;
-        display: block;
-      }
-      .video-empty {
-        text-align: center;
-        color: var(--text-faint);
-        padding: 24px 12px;
-        font-size: 13px;
-        background: var(--card);
-        border: 1px dashed var(--border-2);
-        border-radius: 12px;
-      }
-      .video-controls-bar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        margin-top: 10px;
-        padding-top: 10px;
-        border-top: 1px solid var(--border);
-      }
-      .video-speed-group,
-      .video-util-group {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 6px;
-      }
-      .vid-ctrl-btn {
-        background: var(--bg-3);
-        border: 1px solid var(--border-2);
-        color: var(--text);
-        border-radius: 8px;
-        padding: 5px 9px;
-        font-size: 12px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all 0.15s ease;
-      }
-      .vid-ctrl-btn:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-      .vid-ctrl-btn.active {
-        background: rgba(6, 182, 212, 0.16);
-        border-color: var(--accent);
-        color: var(--accent);
-      }
     </style>
   </head>
   <body>
@@ -25046,55 +24975,7 @@
       // ============================================================
       // VIDEOS DATA (per subject — relative paths work offline)
       // ============================================================
-      const VIDEOS_DATA = [
-        {
-          subject: "Anatomy",
-          icon: "🫀",
-          color: "#06b6d4",
-          desc: "GIT Anatomy videos",
-          videos: [
-            {
-              title: "Anatomy GIT 1",
-              src: "Videos/Anatomy/Anatomy%20GIT%201.mp4",
-            },
-          ],
-        },
-        {
-          subject: "Physiology",
-          icon: "⚡",
-          color: "#f59e0b",
-          desc: "GIT Physiology videos",
-          videos: [],
-        },
-        {
-          subject: "Biochemistry",
-          icon: "🧬",
-          color: "#8b5cf6",
-          desc: "GIT Biochemistry videos",
-          videos: [],
-        },
-        {
-          subject: "Microbiology",
-          icon: "🦠",
-          color: "#10b981",
-          desc: "GIT Microbiology videos",
-          videos: [],
-        },
-        {
-          subject: "Pharmacology",
-          icon: "💊",
-          color: "#ec4899",
-          desc: "GIT Pharmacology videos",
-          videos: [],
-        },
-        {
-          subject: "Parasitology",
-          icon: "🔬",
-          color: "#3b82f6",
-          desc: "GIT Parasitology videos",
-          videos: [],
-        },
-      ];
+
       // ============================================================
       // APP STATE & NAVIGATION
       // ============================================================
@@ -25104,7 +24985,7 @@
         subtopicIdx: null,
         teacherIdx: null,
         deckIdx: null,
-        videoSubjectIdx: null,
+
         activeSlide: 1,
         drawerOpen: false,
       };
@@ -25264,11 +25145,6 @@
             state.view = "subjects";
             state.subjectIdx = null;
           }
-        } else if (state.view === "video-list") {
-          state.view = "video-subjects";
-          state.videoSubjectIdx = null;
-        } else if (state.view === "video-subjects") {
-          state.view = "subjects";
         } else if (state.view === "subtopics") {
           state.view = "subjects";
           state.subjectIdx = null;
@@ -25319,20 +25195,7 @@
                           `;
                         }).join("")}
                       </div>
-                      <div class="section-title" style="margin-top:22px;">
-                        Videos
-                        <span class="count">${VIDEOS_DATA.reduce((sum, v) => sum + v.videos.length, 0)} video${VIDEOS_DATA.reduce((sum, v) => sum + v.videos.length, 0) === 1 ? "" : "s"}</span>
-                      </div>
-                      <div class="list">
-                        <button class="course-card" id="openVideosBtn">
-                          <div class="course-thumb" style="background:#ef444420;border-color:#ef444455;">🎬</div>
-                          <div class="course-body">
-                            <div class="course-title">Subject Videos</div>
-                            <div class="course-meta">${VIDEOS_DATA.length} subjects · Watch offline inside the app</div>
-                          </div>
-                          <svg class="course-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-                        </button>
-                      </div>
+                      
                     </div>
                   `;
 
@@ -25348,15 +25211,6 @@
             window.scrollTo({ top: 0, behavior: "instant" });
           });
         });
-        const openVideosBtn = document.getElementById("openVideosBtn");
-        if (openVideosBtn) {
-          openVideosBtn.addEventListener("click", () => {
-            state.view = "video-subjects";
-            state.videoSubjectIdx = null;
-            render();
-            window.scrollTo({ top: 0, behavior: "instant" });
-          });
-        }
       }
 
       function renderSubtopics() {
@@ -26364,8 +26218,6 @@
         else if (state.view === "subtopics") renderSubtopics();
         else if (state.view === "teachers") renderTeachers();
         else if (state.view === "decks") renderDecks();
-        else if (state.view === "video-subjects") renderVideoSubjects();
-        else if (state.view === "video-list") renderVideoList();
         else renderViewer();
       }
 
